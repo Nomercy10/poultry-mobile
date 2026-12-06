@@ -56,6 +56,19 @@ export function formatDay(value: string | Date, today: Date = new Date()): strin
   return dayFormatter(date.getFullYear() !== today.getFullYear()).format(date);
 }
 
+/** "9:35 pm" in the app language, Western digits. */
+export function formatTime(value: string | Date): string {
+  const date = typeof value === 'string' ? new Date(value) : value;
+  const locale = `${languageInfo(i18n.language ?? 'en').locale}-u-nu-latn`;
+  const key = `${locale}:time`;
+  let f = formatters.get(key);
+  if (!f) {
+    f = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' });
+    formatters.set(key, f);
+  }
+  return f.format(date);
+}
+
 export type RelativeDay = 'today' | 'yesterday' | 'tomorrow' | null;
 
 export function relativeDay(value: string | Date, today: Date = new Date()): RelativeDay {

@@ -57,7 +57,7 @@ describe('quickAddActions', () => {
 });
 
 describe('moreSections', () => {
-  it('keeps admin-only items (employees, roles, audit logs) away from the worker', () => {
+  it('keeps admin-only items (roles, settings, audit logs) away from the worker', () => {
     const keys = moreSections(worker).flatMap((s) => s.items.map((i) => i.key));
     expect(keys).toEqual(['expenses', 'notifications']);
   });

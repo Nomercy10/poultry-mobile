@@ -80,7 +80,6 @@ export type MoreItemKey =
   | 'reports'
   | 'notifications'
   | 'inventory'
-  | 'employees'
   | 'users'
   | 'roles'
   | 'farms'
@@ -111,10 +110,10 @@ const MORE: { key: MoreSectionKey; items: MoreItem[] }[] = [
     ],
   },
   {
-    // Employees and roles are ADMIN-only on the server (requireRole), users need USER:READ.
+    // One team list covers users and employees (an employee is a user with an
+    // address and join date). Roles are ADMIN-only on the server, users need USER:READ.
     key: 'team',
     items: [
-      { key: 'employees', icon: 'account-hard-hat-outline', requires: { adminOnly: true } },
       { key: 'users', icon: 'account-group-outline', requires: { module: 'USER' } },
       { key: 'roles', icon: 'shield-account-outline', requires: { adminOnly: true } },
     ],
