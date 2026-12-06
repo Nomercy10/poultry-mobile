@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { can } from '@/features/auth/permissions';
 import { api } from '@/lib/api/client';
@@ -23,5 +23,25 @@ export function useFarms() {
     queryFn: ({ signal }) => api.page<Farm>('/farms', { query: { limit: 100 }, signal }).then((r) => r.items),
     enabled: can(user, 'DASHBOARD'),
     staleTime: 5 * 60_000,
+  });
+}
+
+export type FarmInput = { name: string; location?: string; isActive?: boolean };
+
+/** POST needs SETTINGS:CREATE, PUT SETTINGS:UPDATE. */
+export function useSaveFarm(id?: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: FarmInput) => (id ? api.put<Farm>(`/farms/${id}`, input) : api.post<Farm>('/farms', input)),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: farmKeys.all }),
+  });
+}
+
+/** Fails on the server when the farm still has records; closing it is the usual way. */
+export function useDeleteFarm(id: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.delete(`/farms/${id}`),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: farmKeys.all }),
   });
 }

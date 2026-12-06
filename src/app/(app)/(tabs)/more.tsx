@@ -21,7 +21,7 @@ import { useAuth } from '@/store/auth';
 import { radius, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
-/** Screens that exist so far; the rest show "Soon". */
+/** Where each item goes; anything missing shows "Soon". */
 const MORE_ROUTES: Partial<Record<MoreItemKey, Href>> = {
   inventory: '/inventory',
   revenue: { pathname: '/money', params: { tab: 'sales' } },
@@ -31,6 +31,11 @@ const MORE_ROUTES: Partial<Record<MoreItemKey, Href>> = {
   suppliers: { pathname: '/money/people', params: { kind: 'suppliers' } },
   reports: '/reports',
   notifications: '/notifications',
+  users: '/team',
+  roles: '/team/roles',
+  farms: '/farms',
+  appSettings: '/business',
+  auditLogs: '/audit',
 };
 
 export default function MoreScreen() {
