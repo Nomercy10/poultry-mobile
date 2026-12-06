@@ -9,3 +9,22 @@ export async function shareTextFile(name: string, text: string, mimeType: string
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+/** On the web, fetch the file with the sign-in token and download it. */
+export async function shareDownload(
+  url: string,
+  name: string,
+  _mimeType: string,
+  _title: string,
+  headers: Record<string, string>,
+): Promise<void> {
+  const response = await fetch(url, { headers });
+  if (!response.ok) throw new Error(`Download failed (${response.status})`);
+  const blob = await response.blob();
+  const href = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = href;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+}

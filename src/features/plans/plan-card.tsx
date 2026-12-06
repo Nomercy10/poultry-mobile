@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -11,7 +12,7 @@ import { useTheme } from '@/theme/use-theme';
 
 import type { Plan } from './catalog';
 
-function limitText(value: number, t: ReturnType<typeof useTranslation>['t']) {
+function limitText(value: number, t: TFunction) {
   return Number.isFinite(value) ? String(value) : t('plans.unlimited');
 }
 

@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -35,7 +36,7 @@ export default function SimpleEggs() {
   return today.isPending ? null : <EggFlow key={today.data?.id ?? 'new'} entry={today.data ?? null} farmId={farm?.id ?? null} t={t} />;
 }
 
-function EggFlow({ entry, farmId, t }: { entry: EggEntry | null; farmId: string | null; t: ReturnType<typeof useTranslation>['t'] }) {
+function EggFlow({ entry, farmId, t }: { entry: EggEntry | null; farmId: string | null; t: TFunction }) {
   const { colors } = useTheme();
   const schedule = usePendingSave((s) => s.schedule);
   const slot = slotNow();

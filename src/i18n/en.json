@@ -702,5 +702,140 @@
       "left": "Credit limit {{limit}} · {{left}} left",
       "saleOver": "This sale takes {{name}} {{over}} over their credit limit of {{limit}}. You can still save it."
     }
+  },
+  "reports": {
+    "title": "Reports",
+    "intro": "Seven reports from your farm records. Pick a period and farm, then share a PDF or Excel file.",
+    "unknown": "This report doesn't exist.",
+    "period": "Period",
+    "rangeLabel": "{{from}} to {{to}}",
+    "freeDays_one": "The Free plan shows the last {{count}} day.",
+    "freeDays_other": "The Free plan shows the last {{count}} days.",
+    "snapshot": "Stock as it is right now.",
+    "empty": "Nothing recorded in this period",
+    "emptyHint": "Try a longer period or another farm.",
+    "entries_one": "{{count}} entry",
+    "entries_other": "{{count}} entries",
+    "showingLatest": "Showing the latest {{shown}} of {{total}}. The export has all of them.",
+    "exportTitle": "Share or save",
+    "exportHint": "Opens the share sheet: WhatsApp, email, Drive. Files have English headings.",
+    "exportHintWeb": "Downloads the file. Files have English headings.",
+    "exportFailed": "Couldn't make the file. Check the connection and try again.",
+    "formats": {
+      "pdf": "PDF",
+      "xlsx": "Excel",
+      "csv": "CSV"
+    },
+    "presets": {
+      "last7": "7 days",
+      "last30": "30 days",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "last90": "3 months",
+      "last365": "1 year"
+    },
+    "types": {
+      "egg-production": {
+        "title": "Egg production",
+        "hint": "Eggs laid, broken, sold and in stock, day by day"
+      },
+      "sales": {
+        "title": "Sales",
+        "hint": "Every sale with customer, amount and payment"
+      },
+      "expenses": {
+        "title": "Expenses",
+        "hint": "Every cost by category and how it was paid"
+      },
+      "profit": {
+        "title": "Profit and loss",
+        "hint": "Sales minus expenses for the period"
+      },
+      "mortality": {
+        "title": "Deaths",
+        "hint": "Birds lost, by batch"
+      },
+      "feed-consumption": {
+        "title": "Feed used",
+        "hint": "Feed used, by type"
+      },
+      "inventory": {
+        "title": "Stock",
+        "hint": "Eggs and feed in stock now"
+      }
+    },
+    "columns": {
+      "Date": "Date",
+      "Farm": "Farm",
+      "Morning": "Morning",
+      "Evening": "Evening",
+      "TotalProduced": "Eggs laid",
+      "Broken": "Broken",
+      "Damaged": "Damaged",
+      "Sold": "Sold",
+      "Remaining": "In stock",
+      "Type": "Type",
+      "Customer": "Customer",
+      "Quantity": "Quantity",
+      "Rate": "Rate",
+      "Total": "Total",
+      "PaymentStatus": "Payment",
+      "Category": "Category",
+      "Amount": "Amount",
+      "Vendor": "Paid to",
+      "PaymentMode": "Paid by",
+      "TotalRevenue": "Sales",
+      "TotalExpenses": "Expenses",
+      "GrossProfit": "Gross profit",
+      "NetProfit": "Profit",
+      "ProfitMarginPercent": "Margin",
+      "Batch": "Batch",
+      "Breed": "Breed",
+      "Deaths": "Deaths",
+      "Description": "Note",
+      "FeedType": "Feed",
+      "QuantityUsed": "Used",
+      "Unit": "Unit",
+      "Item": "Item"
+    }
+  },
+  "notifications": {
+    "title": "Alerts",
+    "unread_one": "{{count}} new",
+    "unread_other": "{{count}} new",
+    "markAll": "Mark all read",
+    "checkNow": "Check for alerts now",
+    "checked": "Done. New alerts, if any, are listed below.",
+    "empty": "No alerts",
+    "emptyHint": "Low feed, vaccines due, high deaths and unpaid bills show up here.",
+    "new": "New",
+    "earlier": "Earlier",
+    "newBadge": "New",
+    "types": {
+      "LOW_FEED": "Feed running low",
+      "VACCINATION_DUE": "Vaccine due",
+      "HIGH_MORTALITY": "High deaths",
+      "OUTSTANDING_PAYMENT": "Payment due",
+      "LOW_EGG_STOCK": "Egg stock low"
+    }
+  },
+  "password": {
+    "title": "Change password",
+    "intro": "Enter your current password, then the new one twice.",
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "New password again",
+    "rule": "At least 8 characters, with a capital letter and a number.",
+    "save": "Change password",
+    "changed": "Password changed. Use the new one next time you log in.",
+    "wrongCurrent": "The current password is wrong.",
+    "errors": {
+      "required": "Enter your current password.",
+      "tooShort": "Use at least 8 characters.",
+      "needsUppercase": "Add a capital letter (A–Z).",
+      "needsNumber": "Add a number (0–9).",
+      "sameAsCurrent": "Choose a password different from the current one.",
+      "mismatch": "The two new passwords don't match."
+    }
   }
 }

@@ -702,5 +702,140 @@
       "left": "उधार सीमा {{limit}} · {{left}} बाकी",
       "saleOver": "इस बिक्री से {{name}} अपनी {{limit}} की उधार सीमा से {{over}} ऊपर चले जाएँगे। फिर भी सेव कर सकते हैं।"
     }
+  },
+  "reports": {
+    "title": "रिपोर्ट",
+    "intro": "आपके फार्म रिकॉर्ड से सात रिपोर्ट। समय और फार्म चुनें, फिर PDF या Excel फ़ाइल भेजें।",
+    "unknown": "यह रिपोर्ट मौजूद नहीं है।",
+    "period": "समय",
+    "rangeLabel": "{{from}} से {{to}}",
+    "freeDays_one": "फ्री प्लान में पिछला {{count}} दिन दिखता है।",
+    "freeDays_other": "फ्री प्लान में पिछले {{count}} दिन दिखते हैं।",
+    "snapshot": "अभी का स्टॉक।",
+    "empty": "इस समय में कुछ दर्ज नहीं है",
+    "emptyHint": "लंबा समय या दूसरा फार्म चुनकर देखें।",
+    "entries_one": "{{count}} एंट्री",
+    "entries_other": "{{count}} एंट्री",
+    "showingLatest": "{{total}} में से नई {{shown}} दिख रही हैं। फ़ाइल में सभी हैं।",
+    "exportTitle": "भेजें या सेव करें",
+    "exportHint": "शेयर विकल्प खुलेंगे: WhatsApp, ईमेल, Drive। फ़ाइल के शीर्षक अंग्रेज़ी में हैं।",
+    "exportHintWeb": "फ़ाइल डाउनलोड होगी। फ़ाइल के शीर्षक अंग्रेज़ी में हैं।",
+    "exportFailed": "फ़ाइल नहीं बन पाई। इंटरनेट देखें और फिर कोशिश करें।",
+    "formats": {
+      "pdf": "PDF",
+      "xlsx": "Excel",
+      "csv": "CSV"
+    },
+    "presets": {
+      "last7": "7 दिन",
+      "last30": "30 दिन",
+      "thisMonth": "इस महीने",
+      "lastMonth": "पिछले महीने",
+      "last90": "3 महीने",
+      "last365": "1 साल"
+    },
+    "types": {
+      "egg-production": {
+        "title": "अंडा उत्पादन",
+        "hint": "रोज़ के अंडे: मिले, टूटे, बिके और स्टॉक"
+      },
+      "sales": {
+        "title": "बिक्री",
+        "hint": "हर बिक्री: ग्राहक, रकम और भुगतान"
+      },
+      "expenses": {
+        "title": "खर्च",
+        "hint": "हर खर्च: श्रेणी और भुगतान का तरीका"
+      },
+      "profit": {
+        "title": "मुनाफा और नुकसान",
+        "hint": "इस समय की बिक्री में से खर्च घटाकर"
+      },
+      "mortality": {
+        "title": "मौतें",
+        "hint": "बैच के हिसाब से मरे पक्षी"
+      },
+      "feed-consumption": {
+        "title": "फीड इस्तेमाल",
+        "hint": "प्रकार के हिसाब से फीड इस्तेमाल"
+      },
+      "inventory": {
+        "title": "स्टॉक",
+        "hint": "अभी अंडे और फीड का स्टॉक"
+      }
+    },
+    "columns": {
+      "Date": "तारीख",
+      "Farm": "फार्म",
+      "Morning": "सुबह",
+      "Evening": "शाम",
+      "TotalProduced": "अंडे मिले",
+      "Broken": "टूटे",
+      "Damaged": "खराब",
+      "Sold": "बिके",
+      "Remaining": "स्टॉक में",
+      "Type": "प्रकार",
+      "Customer": "ग्राहक",
+      "Quantity": "मात्रा",
+      "Rate": "दर",
+      "Total": "कुल",
+      "PaymentStatus": "भुगतान",
+      "Category": "श्रेणी",
+      "Amount": "रकम",
+      "Vendor": "किसे दिया",
+      "PaymentMode": "कैसे दिया",
+      "TotalRevenue": "बिक्री",
+      "TotalExpenses": "खर्च",
+      "GrossProfit": "सकल लाभ",
+      "NetProfit": "मुनाफा",
+      "ProfitMarginPercent": "मार्जिन",
+      "Batch": "बैच",
+      "Breed": "नस्ल",
+      "Deaths": "मौतें",
+      "Description": "नोट",
+      "FeedType": "फीड",
+      "QuantityUsed": "इस्तेमाल",
+      "Unit": "इकाई",
+      "Item": "चीज़"
+    }
+  },
+  "notifications": {
+    "title": "सूचनाएं",
+    "unread_one": "{{count}} नई",
+    "unread_other": "{{count}} नई",
+    "markAll": "सब पढ़ लिया",
+    "checkNow": "अभी सूचनाएं जांचें",
+    "checked": "हो गया। नई सूचनाएं हों तो नीचे दिखेंगी।",
+    "empty": "कोई सूचना नहीं",
+    "emptyHint": "फीड कम, टीका बाकी, ज़्यादा मौतें और बकाया भुगतान यहां दिखेंगे।",
+    "new": "नई",
+    "earlier": "पहले की",
+    "newBadge": "नई",
+    "types": {
+      "LOW_FEED": "फीड कम हो रहा है",
+      "VACCINATION_DUE": "टीका बाकी",
+      "HIGH_MORTALITY": "ज़्यादा मौतें",
+      "OUTSTANDING_PAYMENT": "भुगतान बाकी",
+      "LOW_EGG_STOCK": "अंडों का स्टॉक कम"
+    }
+  },
+  "password": {
+    "title": "पासवर्ड बदलें",
+    "intro": "अभी का पासवर्ड डालें, फिर नया पासवर्ड दो बार।",
+    "current": "अभी का पासवर्ड",
+    "new": "नया पासवर्ड",
+    "confirm": "नया पासवर्ड फिर से",
+    "rule": "कम से कम 8 अक्षर, एक बड़ा अक्षर (A–Z) और एक अंक।",
+    "save": "पासवर्ड बदलें",
+    "changed": "पासवर्ड बदल गया। अगली बार नए पासवर्ड से लॉगिन करें।",
+    "wrongCurrent": "अभी का पासवर्ड गलत है।",
+    "errors": {
+      "required": "अभी का पासवर्ड डालें।",
+      "tooShort": "कम से कम 8 अक्षर रखें।",
+      "needsUppercase": "एक बड़ा अक्षर (A–Z) जोड़ें।",
+      "needsNumber": "एक अंक (0–9) जोड़ें।",
+      "sameAsCurrent": "अभी वाले से अलग पासवर्ड चुनें।",
+      "mismatch": "दोनों नए पासवर्ड एक जैसे नहीं हैं।"
+    }
   }
 }
