@@ -19,10 +19,26 @@ type ListRowProps = {
   /** Right-aligned value, e.g. a count. */
   value?: string;
   destructive?: boolean;
+  /** Lines the subtitle may take before it is cut. Default 1. */
+  subtitleLines?: number;
+  /** Show the arrow. Default: when the row can be tapped. */
+  chevron?: boolean;
   testID?: string;
 };
 
-export function ListRow({ title, subtitle, icon, onPress, badge, badgeTone, value, destructive, testID }: ListRowProps) {
+export function ListRow({
+  title,
+  subtitle,
+  icon,
+  onPress,
+  badge,
+  badgeTone,
+  value,
+  destructive,
+  subtitleLines = 1,
+  chevron = !!onPress,
+  testID,
+}: ListRowProps) {
   const { colors } = useTheme();
   const fg = destructive ? colors.danger : colors.text;
 
@@ -44,7 +60,7 @@ export function ListRow({ title, subtitle, icon, onPress, badge, badgeTone, valu
           {title}
         </Text>
         {!!subtitle && (
-          <Text variant="caption" tone="muted" numberOfLines={1}>
+          <Text variant="caption" tone="muted" numberOfLines={subtitleLines}>
             {subtitle}
           </Text>
         )}
@@ -55,7 +71,7 @@ export function ListRow({ title, subtitle, icon, onPress, badge, badgeTone, valu
         </Text>
       )}
       {!!badge && <Badge label={badge} tone={badgeTone} />}
-      {onPress && <Icon name="chevron-right" color={colors.textMuted} />}
+      {chevron && <Icon name="chevron-right" color={colors.textMuted} />}
     </Pressable>
   );
 }

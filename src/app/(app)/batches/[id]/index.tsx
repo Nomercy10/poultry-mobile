@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
@@ -92,7 +93,7 @@ export default function BatchDetailScreen() {
   );
 }
 
-type T = ReturnType<typeof useTranslation>['t'];
+type T = TFunction;
 
 function eventTitle(e: ChickenEvent, t: T) {
   const name = t(`batches.events.${e.type}`);

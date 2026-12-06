@@ -12,6 +12,7 @@ import { ScreenHeader } from '@/components/ui/screen-header';
 import { Section } from '@/components/ui/section';
 import { Text } from '@/components/ui/text';
 import { type MoreItemKey, moreSections } from '@/features/navigation/menu';
+import { useNotifications } from '@/features/notifications/api';
 import { usePlan } from '@/features/plans/use-plan';
 import { useUiMode } from '@/features/settings/use-ui-mode';
 import { languageInfo } from '@/i18n/languages';
@@ -28,6 +29,8 @@ const MORE_ROUTES: Partial<Record<MoreItemKey, Href>> = {
   outstanding: { pathname: '/money', params: { tab: 'dues' } },
   customers: { pathname: '/money/people', params: { kind: 'customers' } },
   suppliers: { pathname: '/money/people', params: { kind: 'suppliers' } },
+  reports: '/reports',
+  notifications: '/notifications',
 };
 
 export default function MoreScreen() {
@@ -40,6 +43,7 @@ export default function MoreScreen() {
 
   const plan = usePlan();
   const sections = moreSections(user);
+  const unread = useNotifications().data?.unread ?? 0;
   const initials = (user?.name ?? '?')
     .split(' ')
     .map((part) => part[0])
@@ -101,7 +105,8 @@ export default function MoreScreen() {
                 key={item.key}
                 title={t(`more.${item.key}`)}
                 icon={item.icon}
-                badge={href ? undefined : t('common.soon')}
+                badge={!href ? t('common.soon') : item.key === 'notifications' && unread > 0 ? String(unread) : undefined}
+                badgeTone={item.key === 'notifications' && href ? 'danger' : undefined}
                 onPress={href ? () => router.push(href) : undefined}
                 testID={`more-${item.key}`}
               />
@@ -117,7 +122,12 @@ export default function MoreScreen() {
           icon="view-grid-outline"
           onPress={() => router.push('/settings')}
         />
-        <ListRow title={t('more.changePassword')} icon="lock-reset" badge={t('common.soon')} />
+        <ListRow
+          title={t('more.changePassword')}
+          icon="lock-reset"
+          onPress={() => router.push('/change-password')}
+          testID="change-password"
+        />
         <ListRow
           title={signingOut ? `${t('auth.logout')}…` : t('auth.logout')}
           icon="logout"
