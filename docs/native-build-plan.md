@@ -1,6 +1,8 @@
 # Native build and release plan (Android + iOS)
 
-**Status:** proposal, waiting for CEO approval. Nothing here has been built yet.
+**Status:** started 25 Nov 2026. The Expo project is on the founder's personal Expo account (`rushikesh10`) for now and moves to the company's Expo organisation later (see [moving-to-company-accounts.md](moving-to-company-accounts.md)). `eas.json`, `expo-dev-client` and `expo-updates` are in place. The app ids are a temporary `com.poultrymobile.test` until the company domain exists.
+
+**Preview builds wait for a staging backend.** Release builds (preview, production) only accept an https server, and the only https server today is production. So until staging exists, phones use the **development build**, which talks to the demo backend on the laptop over the home Wi-Fi.
 
 The app is already React Native (Expo SDK 58), so the same code runs on Android and iOS. "Building for iOS and Android" therefore means three things:
 
@@ -21,7 +23,7 @@ New priorities change the order of the original plan. Languages and Simple mode 
 | **M2 — Money** | Revenue, expenses, outstanding, customers, suppliers. Simple-mode sale entry. | An owner records and reviews a day's sales and costs |
 | **M3 — Reports and admin** | Reports with export and share, notifications, employees, users and roles, farms, settings, audit log | Full web parity on the phone |
 | **M4 — Field-ready** | **Organisation (tenant) layer in the backend**: today farms have no owner and customers and suppliers are shared by everyone, so each signed-up farmer must get their own isolated data first. Offline outbox, phone OTP login (backend), push notifications, Telugu and Tamil, sunlight mode, hosted **staging** backend in Singapore, dev and preview builds | Two unrelated farmers sign up and never see each other's data; a pilot farm uses it daily for 2 weeks on real phones |
-| **M5 — Plans and billing** | Plan and entitlement model in the backend (Free, Pro, Business, Integrator); free-plan limits (1 farm, 2 active batches, owner + 1 worker, 12 months visible); 30-day Pro trial; cost guardrails (90-day trusted-device login, WhatsApp-first OTP, audit-log and token pruning); web checkout with Razorpay or Cashfree (UPI); Google Play Billing and App Store subscriptions at the same prices, with no link to web checkout inside the apps | A test user upgrades on the web, on Android and on iPhone, renews, cancels and drops back to Free |
+| **M5 — Plans and billing** | Plan and entitlement model in the backend (Free, Pro, Business, Integrator); free-plan limits (1 farm, 2 active batches, owner + 1 worker, 12 months visible); 15-day Pro trial; cost guardrails (90-day trusted-device login, WhatsApp-first OTP, audit-log and token pruning); web checkout with Razorpay or Cashfree (UPI); Google Play Billing and App Store subscriptions at the same prices, with no link to web checkout inside the apps | A test user upgrades on the web, on Android and on iPhone, renews, cancels and drops back to Free |
 | **M6 — Launch** | Store listings in each language, privacy policy, account deletion, Data safety and privacy labels, production builds, staged rollout | App live on Play (staged rollout) and the App Store |
 
 Build artefacts start in M1, not M4: from M1 on, every milestone ends with an installable Android build that testers can download from a link.
