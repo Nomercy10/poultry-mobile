@@ -161,19 +161,19 @@ Four tabs plus a centre ＋. Tabs and rows appear only when the user has `READ` 
 
 ## Design system
 
-Reuse the web brand so the two products feel like one. The values below are converted from the web's `globals.css` HSL tokens.
+Both products share one brand: the **Budh Peacock** teal, chosen in December 2026 to replace the original orange. `src/theme/tokens.ts` holds the mobile values, and the web app's `globals.css` holds the same colours as HSL. Every text and status pairing passes WCAG AA (4.5:1) in light and dark mode.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| primary | `#DB7706` (amber) | `#F39120` | Main buttons, active tab, ＋ |
-| background | `#FCFAF8` | `#171312` | Screens |
-| card | `#FFFFFF` | `#201B18` | Cards, sheets |
-| text | `#231D1A` | `#F7F5F3` | Body |
-| text-muted | `#7A726C` | `#A49D98` | Labels, hints |
-| border | `#E3DED9` | `#38312E` | Dividers, inputs |
-| success | `#1A9948` | `#2EB860` | Healthy, paid, profit |
-| warning | `#F59F0A` | `#EEA62B` | Low stock, partial, due soon |
-| danger | `#DC2828` | `#CF3030` | Mortality, sick, unpaid, loss |
+| primary | `#0B6B66` (peacock teal) | `#3CC4B8` | Main buttons, active tab, ＋ |
+| background | `#F5FAF9` | `#0D1514` | Screens |
+| card | `#FFFFFF` | `#151F1E` | Cards, sheets |
+| text | `#0F1F1D` | `#EEF5F4` | Body |
+| text-muted | `#4C5F5C` | `#9DB1AE` | Labels, hints |
+| border | `#D0DEDB` | `#2A3937` | Dividers, inputs |
+| success | `#3A7414` (leaf green) | `#86CC57` | Healthy, paid, profit |
+| warning | `#9A5800` | `#F2B33F` | Low stock, partial, due soon |
+| danger | `#BF1D1D` | `#FF8178` | Mortality, sick, unpaid, loss |
 
 - **Type:** system font (it covers Devanagari for later Marathi / Hindi). Sizes 28 / 22 / 18 / 16 / 14; numbers in KPI cards are 28 bold with tabular figures.
 - **Spacing:** 4 dp grid (4, 8, 12, 16, 24, 32). **Radius:** 10 for cards and inputs (web uses 0.6 rem), 28 for the ＋ button.

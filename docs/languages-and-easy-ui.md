@@ -352,6 +352,8 @@ Validate every pictogram with a comprehension test (§6) **before** final art. D
 
 ### 4.3 Contrast in sunlight: fixes to the current tokens
 
+> **Superseded (Dec 2026).** The brand moved to the Budh Peacock teal palette, which passes AA for every pair below. The orange ratios and the `primaryStrong` proposal that follow are kept for history. The sunlight-mode idea at the end still stands.
+
 WCAG contrast of current light-theme pairs, computed from [tokens.ts](../src/theme/tokens.ts):
 
 | Pair | Ratio | Verdict |
