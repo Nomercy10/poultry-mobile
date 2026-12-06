@@ -15,7 +15,7 @@ const TAB_BAR_HEIGHT = 64;
 
 function tabIcon(name: IconName) {
   function TabIcon({ color }: { color: ColorValue }) {
-    return <Icon name={name} color={typeof color === 'string' ? color : '#7A726C'} size={26} />;
+    return <Icon name={name} color={typeof color === 'string' ? color : '#4C5F5C'} size={26} />;
   }
   return TabIcon;
 }

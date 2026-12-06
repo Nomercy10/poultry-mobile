@@ -1,39 +1,43 @@
-// Design tokens. Colours are converted from the web app's globals.css HSL
-// tokens so both products share one brand (see docs/mobile-app-plan.md).
+// Design tokens: the "Budh Peacock" teal brand (chosen Dec 2026), shared with
+// the web app's globals.css so both products look like one brand.
+// Every text/status pairing passes WCAG AA (4.5:1) in light and dark: farmers
+// read this outdoors in sunlight. Keep the brand teal apart from the status
+// colours. Success is a yellow-leaning leaf green so a "Paid" badge never
+// looks like a button.
 
 export const palette = {
   light: {
-    primary: '#DB7706',
+    primary: '#0B6B66',
     onPrimary: '#FFFFFF',
-    primarySoft: '#FCEBD6',
-    background: '#FCFAF8',
+    primarySoft: '#D6EFEC',
+    background: '#F5FAF9',
     card: '#FFFFFF',
-    text: '#231D1A',
-    textMuted: '#7A726C',
-    border: '#E3DED9',
-    success: '#1A9948',
-    successSoft: '#DDF3E5',
-    warning: '#F59F0A',
-    warningSoft: '#FDF0D5',
-    danger: '#DC2828',
-    dangerSoft: '#FBE1E1',
-    overlay: 'rgba(35, 29, 26, 0.45)',
+    text: '#0F1F1D',
+    textMuted: '#4C5F5C',
+    border: '#D0DEDB',
+    success: '#3A7414',
+    successSoft: '#E4F2D7',
+    warning: '#9A5800',
+    warningSoft: '#FCEFD2',
+    danger: '#BF1D1D',
+    dangerSoft: '#FCE4E2',
+    overlay: 'rgba(15, 31, 29, 0.45)',
   },
   dark: {
-    primary: '#F39120',
-    onPrimary: '#171312',
-    primarySoft: '#3D2810',
-    background: '#171312',
-    card: '#201B18',
-    text: '#F7F5F3',
-    textMuted: '#A49D98',
-    border: '#38312E',
-    success: '#2EB860',
-    successSoft: '#163823',
-    warning: '#EEA62B',
-    warningSoft: '#3B2C10',
-    danger: '#CF3030',
-    dangerSoft: '#3D1616',
+    primary: '#3CC4B8',
+    onPrimary: '#052220',
+    primarySoft: '#0F3431',
+    background: '#0D1514',
+    card: '#151F1E',
+    text: '#EEF5F4',
+    textMuted: '#9DB1AE',
+    border: '#2A3937',
+    success: '#86CC57',
+    successSoft: '#1E3315',
+    warning: '#F2B33F',
+    warningSoft: '#3A2B0E',
+    danger: '#FF8178',
+    dangerSoft: '#3F1816',
     overlay: 'rgba(0, 0, 0, 0.6)',
   },
 } as const;

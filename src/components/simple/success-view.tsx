@@ -54,7 +54,7 @@ export function SuccessView({ summary }: { summary: string }) {
     <SafeAreaView edges={['top', 'bottom']} style={[styles.fill, { backgroundColor: colors.background }]}>
       <View style={styles.center}>
         <View style={[styles.badge, { backgroundColor: ok ? colors.success : colors.textMuted }]}>
-          <Icon name={ok ? 'check-bold' : 'undo-variant'} size={88} color="#FFFFFF" />
+          <Icon name={ok ? 'check-bold' : 'undo-variant'} size={88} color={colors.background} />
         </View>
         <Text variant="display" style={styles.text} accessibilityRole="header" accessibilityLiveRegion="polite">
           {ok ? title : t('simple.undone')}
