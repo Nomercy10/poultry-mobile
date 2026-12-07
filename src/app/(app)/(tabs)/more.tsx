@@ -128,6 +128,12 @@ export default function MoreScreen() {
           onPress={() => router.push('/settings')}
         />
         <ListRow
+          title={t('invite.joinAnother')}
+          icon="account-multiple-plus-outline"
+          onPress={() => router.push('/join')}
+          testID="join-another"
+        />
+        <ListRow
           title={t('more.changePassword')}
           icon="lock-reset"
           onPress={() => router.push('/change-password')}

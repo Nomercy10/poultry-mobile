@@ -47,6 +47,9 @@ export default function RootLayout() {
           <Stack.Protected guard={!signedIn}>
             <Stack.Screen name="(auth)" />
           </Stack.Protected>
+          {/* Invite links and pasting one work signed in (joining another farm) or out. */}
+          <Stack.Screen name="invite/[token]" />
+          <Stack.Screen name="join" />
         </Stack>
       </ThemeProvider>
     </QueryClientProvider>

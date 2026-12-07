@@ -41,8 +41,9 @@ export function countedPeople(users: readonly Pick<TeamUser, 'status'>[]): numbe
   return users.filter((u) => u.status === 'ACTIVE').length;
 }
 
-export function canAddPerson(plan: Plan, users: readonly Pick<TeamUser, 'status'>[]): boolean {
-  return countedPeople(users) < plan.limits.people;
+/** Pending invites hold a place on the plan too, as the server counts them. */
+export function canAddPerson(plan: Plan, users: readonly Pick<TeamUser, 'status'>[], pendingInvites = 0): boolean {
+  return countedPeople(users) + pendingInvites < plan.limits.people;
 }
 
 // ── Member form ──────────────────────────────────────────────────────────────
