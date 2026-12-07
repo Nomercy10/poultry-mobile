@@ -28,8 +28,8 @@ describe('plan catalog', () => {
     expect(allowedFarms(PLANS.integrator, ['a', 'b'])).toEqual({ allowed: ['a', 'b'], locked: [] });
   });
 
-  it('limits Free history to 12 months', () => {
-    expect(historyStart(PLANS.free, new Date(2026, 10, 23))).toBe('2025-11-23');
+  it('limits Free history to 1 month', () => {
+    expect(historyStart(PLANS.free, new Date(2026, 10, 23))).toBe('2026-10-23');
     expect(historyStart(PLANS.pro)).toBeNull();
   });
 });

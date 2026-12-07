@@ -124,7 +124,7 @@ export default function MoneyScreen() {
       </Section>
       {tab !== 'dues' && !!minMonth && isSameMonth(month, minMonth) && (
         <Text variant="caption" tone="muted" style={styles.center}>
-          {t('plans.historyNote', { months: plan.limits.historyMonths })}
+          {t('plans.historyNote', { count: plan.limits.historyMonths })}
         </Text>
       )}
     </Screen>
