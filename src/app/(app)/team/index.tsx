@@ -13,8 +13,10 @@ import { Text } from '@/components/ui/text';
 import { can, isAdmin } from '@/features/auth/permissions';
 import { usePlan } from '@/features/plans/use-plan';
 import { useTeam } from '@/features/team/api';
+import { inviteContact, type PendingInvite, useInvites, useRevokeInvite } from '@/features/team/invites';
 import { canAddPerson, countedPeople, type TeamUser } from '@/features/team/model';
 import { errorMessage } from '@/lib/api/messages';
+import { confirm } from '@/lib/confirm';
 import { formatDay, relativeDay } from '@/lib/dates';
 import { useAuth } from '@/store/auth';
 import { useTheme } from '@/theme/use-theme';
@@ -29,7 +31,10 @@ export default function TeamScreen() {
   const people = team.data ?? [];
   const active = people.filter((p) => p.status === 'ACTIVE');
   const others = people.filter((p) => p.status !== 'ACTIVE');
-  const roomLeft = canAddPerson(plan, people);
+  const invites = useInvites();
+  const pending = invites.data ?? [];
+  // Pending invites hold places on the plan, as the server counts them.
+  const roomLeft = canAddPerson(plan, people, pending.length);
   const limit = plan.limits.people;
 
   return (
@@ -37,18 +42,29 @@ export default function TeamScreen() {
       <FormHeader
         title={t('team.title')}
         subtitle={
-          team.data && Number.isFinite(limit) ? t('team.usage', { count: countedPeople(people), limit }) : undefined
+          team.data && Number.isFinite(limit) ? t('team.usage', { count: countedPeople(people) + pending.length, limit }) : undefined
         }
       />
       {can(user, 'USER', 'CREATE') && (
         <View style={styles.add}>
           <Button
+            label={t('invite.inviteButton')}
+            icon="send-outline"
+            onPress={() => router.push('/team/invite')}
+            disabled={!team.data || !roomLeft}
+            testID="invite-member"
+          />
+          <Button
+            variant="secondary"
             label={t('team.add')}
             icon="account-plus-outline"
             onPress={() => router.push('/team/member')}
             disabled={!team.data || !roomLeft}
             testID="add-member"
           />
+          <Text variant="caption" tone="muted">
+            {t('invite.addHint')}
+          </Text>
           {team.data && !roomLeft && (
             <>
               <Text variant="caption" tone="muted">
@@ -75,6 +91,13 @@ export default function TeamScreen() {
         <EmptyState icon="account-group-outline" title={t('team.empty')} />
       ) : (
         <>
+          {pending.length > 0 && (
+            <Section title={t('invite.pending')}>
+              {pending.map((i) => (
+                <InviteRow key={i.id} invite={i} canCancel={can(user, 'USER', 'CREATE')} />
+              ))}
+            </Section>
+          )}
           {active.length > 0 && (
             <Section title={t('team.active')}>
               {active.map((p) => (
@@ -112,6 +135,29 @@ function MemberRow({ person, isMe }: { person: TeamUser; isMe: boolean }) {
       badgeTone={person.role.name === 'ADMIN' ? 'primary' : 'neutral'}
       onPress={() => router.push({ pathname: '/team/member', params: { id: person.id } })}
       testID={`member-${person.id}`}
+    />
+  );
+}
+
+function InviteRow({ invite, canCancel }: { invite: PendingInvite; canCancel: boolean }) {
+  const { t } = useTranslation();
+  const revoke = useRevokeInvite();
+  const who = inviteContact(invite);
+  return (
+    <ListRow
+      icon="email-fast-outline"
+      title={who}
+      subtitle={t('invite.expires', { date: formatDay(invite.expiresAt) })}
+      badge={t(`team.roleNames.${invite.role.name}`, { defaultValue: invite.role.name })}
+      onPress={
+        canCancel && !revoke.isPending
+          ? () =>
+              void confirm(t('invite.cancelConfirm', { who }), t('invite.cancel'), t('common.cancel')).then(
+                (yes) => yes && revoke.mutate(invite.id),
+              )
+          : undefined
+      }
+      testID={`invite-${invite.id}`}
     />
   );
 }

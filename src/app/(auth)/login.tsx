@@ -101,6 +101,20 @@ export default function LoginScreen() {
           </Link>
         )}
 
+        <View style={styles.newHere}>
+          <Text tone="muted">{t('signup.newHere')}</Text>
+          <Link href="/signup" style={styles.link} testID="open-signup">
+            <Text variant="label" tone="primary">
+              {t('signup.createLink')}
+            </Text>
+          </Link>
+          <Link href="/join" style={styles.link} testID="open-join">
+            <Text variant="label" tone="primary">
+              {t('invite.haveInvite')}
+            </Text>
+          </Link>
+        </View>
+
         {demos.length > 0 && (
           <Section title={t('auth.demoAccounts')}>
             {demos.map((d) => (
@@ -134,6 +148,7 @@ const styles = StyleSheet.create({
   logo: { width: 64, height: 64, borderRadius: radius.lg, marginBottom: space.sm },
   link: { alignSelf: 'center', minHeight: touch.compact, paddingVertical: space.md },
   server: { textAlign: 'center' },
+  newHere: { alignItems: 'center' },
   langChip: {
     alignSelf: 'flex-end',
     flexDirection: 'row',

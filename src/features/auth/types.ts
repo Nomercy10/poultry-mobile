@@ -31,6 +31,10 @@ export type Me = {
   status: string;
   permissions: string[];
   employee: { assignedModules: string } | null;
+  /** The farm business this session acts for (backend sessionUser). */
+  organization?: { id: string; name: string; role: string };
+  /** Every farm business this login belongs to. */
+  organizations?: { id: string; name: string; role: string }[];
 };
 
 export type TokenPair = { accessToken: string; refreshToken: string };

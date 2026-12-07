@@ -1,5 +1,6 @@
 import { api } from '@/lib/api/client';
 
+import type { InvitePreview, signupBody, acceptBody } from './onboarding';
 import type { AuthSession, Me, TokenPair } from './types';
 
 export const authApi = {
@@ -14,6 +15,16 @@ export const authApi = {
 
   forgotPassword: (email: string) =>
     api.post<void>('/auth/forgot-password', { email: email.trim().toLowerCase() }, { auth: false }),
+
+  // ── Sign-up and invites (backend rollout step 8, off unless SIGNUP_ENABLED) ──
+
+  /** A new farmer: login, their own farm business on a Pro trial, first farm. Same shape as login. */
+  signup: (body: ReturnType<typeof signupBody>) => api.post<AuthSession>('/auth/signup', body, { auth: false }),
+
+  previewInvite: (token: string) => api.get<InvitePreview>(`/auth/invites/${encodeURIComponent(token)}`, { auth: false }),
+
+  /** Joins the invite's farm and signs in there. */
+  acceptInvite: (body: ReturnType<typeof acceptBody>) => api.post<AuthSession>('/auth/invites/accept', body, { auth: false }),
 
   // ── Phone + OTP (not on the backend yet) ──────────────────────────────────
   // Contract in docs/auth-otp.md. Hidden behind features.phoneOtpLogin until
