@@ -65,7 +65,8 @@ function ReportBody({ spec }: { spec: ReportSpec }) {
   const { colors } = useTheme();
   const plan = usePlan();
   const { filterFarmId } = useWorkingFarm();
-  const [preset, setPreset] = useState<RangePreset>('last30');
+  // Free covers only the last few days: open on the widest range the plan allows.
+  const [preset, setPreset] = useState<RangePreset>(() => (presetAllowed('last30', plan.limits.reportDays) ? 'last30' : 'last7'));
   const [sharing, setSharing] = useState<ExportFormat | null>(null);
   const [shareError, setShareError] = useState(false);
 

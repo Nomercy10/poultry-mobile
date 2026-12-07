@@ -68,7 +68,7 @@ export const PLANS: Record<PlanId, Plan> = {
     id: 'free',
     priceMonthly: 0,
     priceYearly: 0,
-    limits: { farms: 1, activeBatches: 2, people: 2, historyMonths: 12, reportDays: 90 },
+    limits: { farms: 1, activeBatches: 2, people: 2, historyMonths: 1, reportDays: 10 },
     features: [],
   },
   pro: {

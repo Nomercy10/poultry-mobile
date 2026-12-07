@@ -107,7 +107,7 @@ function EggsPanel() {
       )}
       {from && (
         <Text variant="caption" tone="muted" style={styles.center}>
-          {t('plans.historyNote', { months: plan.limits.historyMonths })}
+          {t('plans.historyNote', { count: plan.limits.historyMonths })}
         </Text>
       )}
     </>
