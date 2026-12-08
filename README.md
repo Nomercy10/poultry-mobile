@@ -23,8 +23,8 @@ Log in with the seeded demo accounts listed in the web repo's README (admin and 
 
 | Account | Plan | What it shows |
 | --- | --- | --- |
-| `free@demo.test` | Free | 1 farm, 2 active batches, 1 month of history, 10-day reports, paid features locked |
-| `pro@demo.test` | Pro | No batch limit, batch performance unlocked |
+| `free@demo.test` | Free | 1 farm, 2 active batches, owner only, 3 customers, 1 month of history, no reports, expenses view-only |
+| `pro@demo.test` | Pro | Owner + 3 staff, no batch or customer limit, reports and paid features unlocked |
 
 Their passwords are generated on first run and saved to `tools/demo-backend/.demo-logins.txt` (git-ignored). Each is its own farm business, and the script sets its plan on the server; the app reads the plan from `/auth/me` like any account. The admin and worker accounts are in the original farm business, which is on Business. Demo accounts made by an older version of the script share the admin's farm business: run `npm run backend:demo:reset` once to recreate them.
 

@@ -49,6 +49,16 @@ export default function ReportScreen() {
   const { t } = useTranslation();
   const { type } = useLocalSearchParams<{ type: string }>();
   const spec = reportSpec(type);
+  const plan = usePlan();
+  // Reports are on Pro; Free sees the upgrade prompt (the server refuses them too).
+  if (!hasFeature(plan, 'reports')) {
+    return (
+      <Screen edges={['top', 'bottom']}>
+        <FormHeader title={t('reports.title')} />
+        <LockedFeature feature="reports" />
+      </Screen>
+    );
+  }
   if (!spec) {
     return (
       <Screen edges={['top', 'bottom']}>

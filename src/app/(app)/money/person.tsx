@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -35,6 +35,8 @@ function PersonForm({ kind, existing }: { kind: PartyKind; existing: Party | nul
   const limits = hasFeature(plan, 'creditLimits');
   const save = useSaveParty(kind, existing?.id);
   const isCustomers = kind === 'customers';
+  const customerCount = useParties('customers').data?.length ?? 0;
+  const customersFull = isCustomers && !existing && customerCount >= plan.limits.customers;
   const [name, setName] = useState(existing?.name ?? '');
   const [phone, setPhone] = useState(existing?.phone ?? '');
   const [address, setAddress] = useState(existing?.address ?? '');
@@ -44,7 +46,8 @@ function PersonForm({ kind, existing }: { kind: PartyKind; existing: Party | nul
   const [tried, setTried] = useState(false);
 
   const module = isCustomers ? 'CUSTOMER' : 'SUPPLIER';
-  const canSave = can(user, module, existing ? 'UPDATE' : 'CREATE');
+  const allowed = can(user, module, existing ? 'UPDATE' : 'CREATE');
+  const canSave = allowed && !customersFull;
   const phoneDigits = phone.replace(/\D/g, '');
   const errors = {
     name: name.trim().length >= 2 ? undefined : t('money.nameRequired'),
@@ -105,7 +108,13 @@ function PersonForm({ kind, existing }: { kind: PartyKind; existing: Party | nul
         ))}
       <TextField label={t('money.addressOptional')} value={address} onChangeText={setAddress} multiline />
       <TextField label={t('money.gstNumberOptional')} value={gst} onChangeText={setGst} autoCapitalize="characters" />
-      {!canSave && <Banner tone="warning" message={t('form.noPermission')} />}
+      {!allowed && <Banner tone="warning" message={t('form.noPermission')} />}
+      {allowed && customersFull && (
+        <>
+          <Banner tone="info" message={t('plans.customersFull', { count: plan.limits.customers })} />
+          <Button label={t('plans.title')} icon="arrow-up-circle-outline" variant="ghost" onPress={() => router.push('/plans')} />
+        </>
+      )}
       {save.isError && <Banner message={errorMessage(save.error, t)} />}
       <Button
         label={existing ? t('form.saveChanges') : t('form.save')}

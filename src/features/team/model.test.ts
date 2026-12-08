@@ -16,9 +16,12 @@ const inactive = { status: 'INACTIVE' as const };
 
 describe('people limit', () => {
   it('counts only people who can sign in', () => {
-    expect(canAddPerson(PLANS.free, [active])).toBe(true);
-    expect(canAddPerson(PLANS.free, [active, active])).toBe(false);
-    expect(canAddPerson(PLANS.free, [active, inactive, inactive])).toBe(true);
+    // Free is owner only.
+    expect(canAddPerson(PLANS.free, [])).toBe(true);
+    expect(canAddPerson(PLANS.free, [active])).toBe(false);
+    expect(canAddPerson(PLANS.free, [inactive, inactive])).toBe(true);
+    expect(canAddPerson(PLANS.pro, [active, active, active])).toBe(true);
+    expect(canAddPerson(PLANS.pro, [active, active, active, active])).toBe(false);
     expect(canAddPerson(PLANS.integrator, Array(50).fill(active))).toBe(true);
   });
 });

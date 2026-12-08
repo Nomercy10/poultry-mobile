@@ -47,7 +47,7 @@ export type Me = {
 };
 
 /** Plan limits as the server sends them: null = no limit. */
-export type ServerLimits = Partial<Record<'farms' | 'activeBatches' | 'people' | 'historyMonths' | 'reportDays', number | null>>;
+export type ServerLimits = Partial<Record<'farms' | 'activeBatches' | 'people' | 'customers' | 'historyMonths' | 'reportDays', number | null>>;
 
 export type TokenPair = { accessToken: string; refreshToken: string };
 

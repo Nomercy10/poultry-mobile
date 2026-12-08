@@ -1,6 +1,8 @@
-// Plans and what each one unlocks, from the pricing proposal (Nov 2026).
-// Prices are GST-inclusive rupees. Until the CEO approves the prices and the
-// backend stores plans (milestone M5), this file is the single source of truth.
+// Plans and what each one unlocks: final prices and limits (CEO, 2026-12-08).
+// The server (web repo backend/src/modules/plans/catalog.ts) is the authority for
+// limits and features; keep the two in step. Prices are shown with 18% GST included:
+// Pro ₹1,199 + GST a month or ₹14,999 + GST a year, Business ₹2,499 + GST a month
+// or ₹24,999 + GST a year. Same figures as the website's frontend/src/config/plans.ts.
 
 export type PlanId = 'free' | 'pro' | 'business' | 'integrator';
 
@@ -22,13 +24,16 @@ export type FeatureKey =
   | 'latePayers' // flags customers who keep paying late
   | 'taxPack' // yearly summary and export for the CA
   | 'renewalsUnlimited' // Free keeps 3 open renewals
-  | 'creditLimits'; // per-customer credit limit and warnings
+  | 'creditLimits' // per-customer credit limit and warnings
+  | 'reports' // on-screen reports (files are 'exports')
+  | 'moneyRecords'; // adding expenses, purchase costs, supplier payments (Free sees them only)
 
 export type PlanLimits = {
   farms: number;
   activeBatches: number;
   /** Owner included. */
   people: number;
+  customers: number;
   /** Months of records visible in lists; Infinity = everything. */
   historyMonths: number;
   /** Days covered by on-screen reports. */
@@ -59,7 +64,13 @@ const PRO_FEATURES: FeatureKey[] = [
   'taxPack',
   'renewalsUnlimited',
   'creditLimits',
+  'reports',
+  'moneyRecords',
 ];
+
+const GST = 0.18;
+/** The price a farmer pays: GST added, rounded to whole rupees. */
+export const withGst = (beforeGst: number) => Math.round(beforeGst * (1 + GST));
 
 const BUSINESS_FEATURES: FeatureKey[] = [...PRO_FEATURES, 'gstInvoices', 'multiFarmDashboard', 'payroll'];
 
@@ -68,21 +79,24 @@ export const PLANS: Record<PlanId, Plan> = {
     id: 'free',
     priceMonthly: 0,
     priceYearly: 0,
-    limits: { farms: 1, activeBatches: 2, people: 2, historyMonths: 1, reportDays: 10 },
+    // Owner only, 3 customers, no reports; expenses and purchase costs view-only.
+    limits: { farms: 1, activeBatches: 2, people: 1, customers: 3, historyMonths: 1, reportDays: 0 },
     features: [],
   },
   pro: {
     id: 'pro',
-    priceMonthly: 199,
-    priceYearly: 1999,
-    limits: { farms: 1, activeBatches: Infinity, people: 3, historyMonths: Infinity, reportDays: Infinity },
+    priceMonthly: withGst(1199),
+    priceYearly: withGst(14999),
+    // Owner + 3 staff.
+    limits: { farms: 1, activeBatches: Infinity, people: 4, customers: Infinity, historyMonths: Infinity, reportDays: Infinity },
     features: PRO_FEATURES,
   },
   business: {
     id: 'business',
-    priceMonthly: 499,
-    priceYearly: 4999,
-    limits: { farms: 5, activeBatches: Infinity, people: 15, historyMonths: Infinity, reportDays: Infinity },
+    priceMonthly: withGst(2499),
+    priceYearly: withGst(24999),
+    // Unlimited farms, owner + 15.
+    limits: { farms: Infinity, activeBatches: Infinity, people: 16, customers: Infinity, historyMonths: Infinity, reportDays: Infinity },
     features: BUSINESS_FEATURES,
   },
   integrator: {
@@ -93,6 +107,7 @@ export const PLANS: Record<PlanId, Plan> = {
       farms: Infinity,
       activeBatches: Infinity,
       people: Infinity,
+      customers: Infinity,
       historyMonths: Infinity,
       reportDays: Infinity,
     },
