@@ -23,10 +23,10 @@ Log in with the seeded demo accounts listed in the web repo's README (admin and 
 
 | Account | Plan | What it shows |
 | --- | --- | --- |
-| `free@demo.test` | Free | 1 farm, 2 active batches, 12 months of history, paid features locked |
+| `free@demo.test` | Free | 1 farm, 2 active batches, 1 month of history, 10-day reports, paid features locked |
 | `pro@demo.test` | Pro | No batch limit, batch performance unlocked |
 
-Their passwords are generated on first run and saved to `tools/demo-backend/.demo-logins.txt` (git-ignored). The admin and worker accounts behave as Business. Plans are applied by the app until the backend stores them (M5); see [docs/native-build-plan.md](docs/native-build-plan.md).
+Their passwords are generated on first run and saved to `tools/demo-backend/.demo-logins.txt` (git-ignored). Each is its own farm business, and the script sets its plan on the server; the app reads the plan from `/auth/me` like any account. The admin and worker accounts are in the original farm business, which is on Business. Demo accounts made by an older version of the script share the admin's farm business: run `npm run backend:demo:reset` once to recreate them.
 
 **2. Start the app:**
 

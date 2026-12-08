@@ -1,27 +1,35 @@
-import type { Me } from '@/features/auth/types';
+import type { Me, ServerLimits } from '@/features/auth/types';
 
-import { PLANS, type Plan, type PlanId } from './catalog';
+import { PLANS, type Plan, type PlanId, type PlanLimits } from './catalog';
 
-// The backend has no plans yet (they arrive with the organisation layer in M4–M5).
-// Until then the two demo accounts created by `npm run backend:demo` get a fixed
-// plan, and every other account (the web repo's seeded admin and worker) gets
-// Business, so they keep seeing everything.
-export const DEMO_PLAN_BY_EMAIL: Readonly<Record<string, PlanId>> = {
-  'free@demo.test': 'free',
-  'pro@demo.test': 'pro',
-};
+// The server decides the plan (web repo backend/src/modules/plans/effective.ts):
+// it applies the trial, grace period and any deal the company made, so the app
+// never works it out from the email or the stored subscription.
 
-const DEFAULT_PLAN: PlanId = 'business';
+type PlanUser = Pick<Me, 'plan' | 'organization'>;
 
-type PlanUser = Pick<Me, 'email'> & { plan?: string | null };
+/** A server that sends no plan we know gets the most limited one, never a paid one by accident. */
+const FALLBACK_PLAN: PlanId = 'free';
 
 export function resolvePlanId(user: PlanUser | null): PlanId {
-  if (!user) return 'free';
-  // Prefer the server's answer once it sends one.
-  if (user.plan && user.plan in PLANS) return user.plan as PlanId;
-  return DEMO_PLAN_BY_EMAIL[user.email.toLowerCase()] ?? DEFAULT_PLAN;
+  const id = user?.plan;
+  return id && id in PLANS ? (id as PlanId) : FALLBACK_PLAN;
+}
+
+/** The server's limits include any deal for this farm business; null means no limit. */
+function mergeLimits(base: PlanLimits, server: ServerLimits | undefined): PlanLimits {
+  if (!server) return base;
+  const merged = { ...base };
+  for (const key of Object.keys(base) as (keyof PlanLimits)[]) {
+    const value = server[key];
+    if (value === null) merged[key] = Infinity;
+    else if (typeof value === 'number') merged[key] = value;
+  }
+  return merged;
 }
 
 export function resolvePlan(user: PlanUser | null): Plan {
-  return PLANS[resolvePlanId(user)];
+  const plan = PLANS[resolvePlanId(user)];
+  const limits = mergeLimits(plan.limits, user?.organization?.limits);
+  return limits === plan.limits ? plan : { ...plan, limits };
 }

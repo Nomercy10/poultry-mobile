@@ -1,5 +1,5 @@
 import { allowedFarms, canAddBatch, cheapestPlanWith, hasFeature, historyStart, PLANS } from './catalog';
-import { resolvePlanId } from './resolve';
+import { resolvePlan, resolvePlanId } from './resolve';
 
 describe('plan catalog', () => {
   it('never paywalls daily recording: Free has a farm and two active batches', () => {
@@ -34,16 +34,28 @@ describe('plan catalog', () => {
   });
 });
 
-describe('resolvePlanId', () => {
-  it('maps the demo accounts and defaults others to Business', () => {
-    expect(resolvePlanId({ email: 'Free@Demo.test' })).toBe('free');
-    expect(resolvePlanId({ email: 'pro@demo.test' })).toBe('pro');
-    expect(resolvePlanId({ email: 'admin@example.com' })).toBe('business');
-    expect(resolvePlanId(null)).toBe('free');
+describe('resolvePlan', () => {
+  it('uses the plan the server sends, whatever the email', () => {
+    expect(resolvePlanId({ plan: 'pro' })).toBe('pro');
+    expect(resolvePlanId({ plan: 'business' })).toBe('business');
   });
 
-  it('prefers a plan sent by the server', () => {
-    expect(resolvePlanId({ email: 'free@demo.test', plan: 'pro' })).toBe('pro');
-    expect(resolvePlanId({ email: 'x@y.z', plan: 'nonsense' })).toBe('business');
+  it('falls back to Free, never a paid plan, when the server sends none or one it does not know', () => {
+    expect(resolvePlanId(null)).toBe('free');
+    expect(resolvePlanId({})).toBe('free');
+    expect(resolvePlanId({ plan: 'nonsense' })).toBe('free');
+  });
+
+  it("applies the server's limits, so a deal for one farm business shows in the app", () => {
+    const plan = resolvePlan({ plan: 'free', organization: { id: 'o', name: 'O', role: 'ADMIN', limits: { farms: 3, activeBatches: null } } });
+    expect(plan.id).toBe('free');
+    expect(plan.limits.farms).toBe(3);
+    expect(plan.limits.activeBatches).toBe(Infinity);
+    expect(plan.limits.people).toBe(PLANS.free.limits.people);
+    expect(plan.features).toBe(PLANS.free.features);
+  });
+
+  it('keeps the catalog plan as is when the server sends no limits', () => {
+    expect(resolvePlan({ plan: 'pro' })).toBe(PLANS.pro);
   });
 });

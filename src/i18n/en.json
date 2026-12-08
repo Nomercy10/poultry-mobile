@@ -407,7 +407,6 @@
     "byQuote": "Price on request",
     "forever": "Free forever",
     "comingSoon": "Upgrades open soon. Prices are a proposal and may change.",
-    "demoNote": "Demo account: this plan is set on the phone, not by the server.",
     "availableOn": "Available on {{plan}}",
     "seePlans": "See plans",
     "limitBatches": "Your plan allows {{count}} active batches. Close a batch or upgrade to add more.",
