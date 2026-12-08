@@ -20,7 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import EmbeddedPostgres from 'embedded-postgres';
 
-import { DEMO_ACCOUNTS, ensureDemoUsers, waitForBackend } from './demo-users.mjs';
+import { ADMIN_EMAIL, DEMO_ACCOUNTS, ensureDemoUsers, waitForBackend } from './demo-users.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const mobileRepo = path.resolve(here, '../..');
@@ -99,6 +99,8 @@ const childEnv = {
   DATABASE_URL,
   // 5173 = web app (Vite), 8081 = Expo web preview. Phones send no Origin header.
   CORS_ORIGIN: corsOrigins.join(','),
+  // The plan demo accounts sign up as their own farm businesses (demo-users.mjs).
+  SIGNUP_ENABLED: 'true',
 };
 
 function prisma(args) {
@@ -154,6 +156,15 @@ if (!existsSync(seededMarker)) {
   if (seed.status !== 0) await shutdown(1);
   writeFileSync(seededMarker, new Date().toISOString());
 }
+
+// The seeded admin sets the demo accounts' plans through /platform. Local demo database only:
+// the datasource check above has already confirmed where DATABASE_URL points.
+const grant = spawnSync('npx', ['tsx', 'prisma/scripts/platform-admin.ts', 'grant', ADMIN_EMAIL], {
+  cwd: backendDir,
+  env: childEnv,
+  encoding: 'utf8',
+});
+if (grant.status !== 0) console.log(`Could not make ${ADMIN_EMAIL} a platform admin; demo plans may not apply.\n${grant.stderr ?? ''}`);
 
 console.log('Starting web backend on http://localhost:4000 (demo database)…\n');
 const backend = spawn('npm', ['run', 'dev'], { cwd: backendDir, env: childEnv, stdio: 'inherit' });

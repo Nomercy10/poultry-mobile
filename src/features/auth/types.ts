@@ -31,11 +31,23 @@ export type Me = {
   status: string;
   permissions: string[];
   employee: { assignedModules: string } | null;
+  /** Plan the server says applies now, after trial and grace rules (backend planSummary). */
+  plan?: string | null;
   /** The farm business this session acts for (backend sessionUser). */
-  organization?: { id: string; name: string; role: string };
+  organization?: {
+    id: string;
+    name: string;
+    role: string;
+    planStatus?: 'TRIALING' | 'ACTIVE' | 'PAST_DUE' | 'CANCELED';
+    trialEndsAt?: string | null;
+    limits?: ServerLimits;
+  };
   /** Every farm business this login belongs to. */
   organizations?: { id: string; name: string; role: string }[];
 };
+
+/** Plan limits as the server sends them: null = no limit. */
+export type ServerLimits = Partial<Record<'farms' | 'activeBatches' | 'people' | 'historyMonths' | 'reportDays', number | null>>;
 
 export type TokenPair = { accessToken: string; refreshToken: string };
 
