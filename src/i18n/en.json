@@ -406,7 +406,7 @@
     "perYear": "or {{price}} / year",
     "byQuote": "Price on request",
     "forever": "Free forever",
-    "comingSoon": "Upgrades open soon. Prices are a proposal and may change.",
+    "comingSoon": "Upgrades open soon. Prices include GST.",
     "availableOn": "Available on {{plan}}",
     "seePlans": "See plans",
     "limitBatches": "Your plan allows {{count}} active batches. Close a batch or upgrade to add more.",
@@ -440,7 +440,14 @@
     "feature_latePayers": "Spot customers who pay late",
     "feature_taxPack": "Tax pack for your CA",
     "feature_renewalsUnlimited": "Unlimited renewal reminders",
-    "feature_creditLimits": "Credit limits for customers"
+    "feature_creditLimits": "Credit limits for customers",
+    "f_customers": "Customers: {{value}}",
+    "feature_reports": "Reports",
+    "feature_moneyRecords": "Add expenses, purchase costs and supplier payments",
+    "moneyViewOnly": "On the Free plan you can see expenses and purchases but not add them.",
+    "customersFull_one": "The Free plan keeps {{count}} customer. Upgrade to add more.",
+    "customersFull_other": "The Free plan keeps {{count}} customers. Upgrade to add more.",
+    "costOnPro": "Purchase cost is on Pro. You can still record the feed and use it every day."
   },
   "money": {
     "title": "Money",

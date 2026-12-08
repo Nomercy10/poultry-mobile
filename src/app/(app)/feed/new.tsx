@@ -9,6 +9,9 @@ import { NumberField } from '@/components/ui/number-field';
 import { Screen } from '@/components/ui/screen';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Text } from '@/components/ui/text';
+import { hasFeature } from '@/features/plans/catalog';
+import { LockedFeature } from '@/features/plans/locked-feature';
+import { usePlan } from '@/features/plans/use-plan';
 import { TextField } from '@/components/ui/text-field';
 import { useWorkingFarm } from '@/features/farms/use-working-farm';
 import { FEED_UNITS, type FeedUnit, useCreateFeedPurchase } from '@/features/feed/api';
@@ -20,6 +23,8 @@ export default function FeedPurchaseScreen() {
   const { t } = useTranslation();
   const { farm } = useWorkingFarm();
   const create = useCreateFeedPurchase();
+  // Free records feed stock without a cost (purchase costs are on Pro), so daily feed use still works.
+  const withCost = hasFeature(usePlan(), 'moneyRecords');
   const [feedType, setFeedType] = useState('');
   const [day, setDay] = useState(() => startOfLocalDay());
   const [unit, setUnit] = useState<FeedUnit>('KG');
@@ -32,7 +37,7 @@ export default function FeedPurchaseScreen() {
   const errors = {
     feedType: feedType.trim() ? undefined : t('feed.typeRequired'),
     quantity: quantity && quantity > 0 ? undefined : t('form.moreThanZero'),
-    cost: cost !== undefined && cost >= 0 ? undefined : t('form.required'),
+    cost: !withCost || (cost !== undefined && cost >= 0) ? undefined : t('form.required'),
   };
   const valid = !errors.feedType && !errors.quantity && !errors.cost;
 
@@ -45,7 +50,7 @@ export default function FeedPurchaseScreen() {
       purchaseDate: localDayIso(day),
       quantity: quantity!,
       unit,
-      cost: cost!,
+      cost: withCost ? cost! : 0,
       lowStockThreshold: threshold ?? 0,
       notes: notes.trim() || undefined,
     });
@@ -72,7 +77,16 @@ export default function FeedPurchaseScreen() {
         options={FEED_UNITS.map((u) => ({ value: u, label: t(`feed.units.${u}`) }))}
       />
       <NumberField label={t('feed.quantity')} value={quantity} onChange={setQuantity} decimal step={unit === 'KG' ? 50 : 1} unit={unitLabel} error={tried ? errors.quantity : undefined} />
-      <NumberField label={t('feed.cost')} value={cost} onChange={setCost} decimal step={500} unit="₹" error={tried ? errors.cost : undefined} />
+      {withCost ? (
+        <NumberField label={t('feed.cost')} value={cost} onChange={setCost} decimal step={500} unit="₹" error={tried ? errors.cost : undefined} />
+      ) : (
+        <>
+          <Text variant="caption" tone="muted">
+            {t('plans.costOnPro')}
+          </Text>
+          <LockedFeature feature="moneyRecords" />
+        </>
+      )}
       <NumberField label={t('feed.threshold')} value={threshold} onChange={setThreshold} decimal step={unit === 'KG' ? 50 : 1} unit={unitLabel} hint={t('feed.thresholdHint')} />
       <TextField label={t('form.notesOptional')} value={notes} onChangeText={setNotes} multiline />
       {!farm && <Banner tone="warning" message={t('form.noFarm')} />}

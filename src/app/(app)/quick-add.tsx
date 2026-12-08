@@ -8,6 +8,8 @@ import { ListRow } from '@/components/ui/list-row';
 import { Section } from '@/components/ui/section';
 import { Text } from '@/components/ui/text';
 import { type QuickAddKey, quickAddActions } from '@/features/navigation/menu';
+import { hasFeature } from '@/features/plans/catalog';
+import { usePlan } from '@/features/plans/use-plan';
 import { useAuth } from '@/store/auth';
 import { radius, space, touch } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
@@ -30,7 +32,9 @@ export default function QuickAddSheet() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const user = useAuth((s) => s.user);
-  const actions = quickAddActions(user);
+  const plan = usePlan();
+  // Free can't add expenses (they're view-only there), so don't offer it.
+  const actions = quickAddActions(user).filter((a) => a.key !== 'expense' || hasFeature(plan, 'moneyRecords'));
 
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.content}>

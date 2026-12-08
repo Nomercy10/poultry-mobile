@@ -9,9 +9,10 @@ describe('plan catalog', () => {
     expect(canAddBatch(PLANS.pro, 40)).toBe(true);
   });
 
-  it('matches the proposed prices', () => {
-    expect([PLANS.pro.priceMonthly, PLANS.pro.priceYearly]).toEqual([199, 1999]);
-    expect([PLANS.business.priceMonthly, PLANS.business.priceYearly]).toEqual([499, 4999]);
+  it('matches the final prices, with 18% GST included', () => {
+    // Pro ₹1,199 / ₹14,999 and Business ₹2,499 / ₹24,999 before GST (CEO, 2026-12-08).
+    expect([PLANS.pro.priceMonthly, PLANS.pro.priceYearly]).toEqual([1415, 17699]);
+    expect([PLANS.business.priceMonthly, PLANS.business.priceYearly]).toEqual([2949, 29499]);
     expect(PLANS.integrator.priceMonthly).toBeNull();
   });
 

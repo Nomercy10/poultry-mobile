@@ -200,6 +200,7 @@ function SalesPanel({ range }: { range: Range }) {
 }
 
 function ExpensesPanel({ range }: { range: Range }) {
+  const plan = usePlan();
   const { t } = useTranslation();
   const { colors } = useTheme();
   const user = useAuth((s) => s.user);
@@ -214,9 +215,12 @@ function ExpensesPanel({ range }: { range: Range }) {
 
   return (
     <>
-      {can(user, 'EXPENSE', 'CREATE') && (
-        <Button label={t('money.addExpense')} icon="plus" onPress={() => router.push('/money/expense')} testID="add-expense" />
-      )}
+      {can(user, 'EXPENSE', 'CREATE') &&
+        (hasFeature(plan, 'moneyRecords') ? (
+          <Button label={t('money.addExpense')} icon="plus" onPress={() => router.push('/money/expense')} testID="add-expense" />
+        ) : (
+          <LockedFeature feature="moneyRecords" />
+        ))}
       {expenses.isError && (
         <Banner message={errorMessage(expenses.error, t)} actionLabel={t('common.retry')} onAction={() => void expenses.refetch()} />
       )}

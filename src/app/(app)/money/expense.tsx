@@ -22,6 +22,9 @@ import { localDayIso, startOfLocalDay } from '@/lib/dates';
 import { leave } from '@/lib/navigation';
 import { useAuth } from '@/store/auth';
 import { useTheme } from '@/theme/use-theme';
+import { hasFeature } from '@/features/plans/catalog';
+import { LockedFeature } from '@/features/plans/locked-feature';
+import { usePlan } from '@/features/plans/use-plan';
 
 export default function ExpenseScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -49,7 +52,10 @@ function ExpenseForm({ existing }: { existing: Expense | null }) {
   const [notes, setNotes] = useState(existing?.notes ?? '');
   const [tried, setTried] = useState(false);
 
-  const canSave = existing ? can(user, 'EXPENSE', 'UPDATE') : can(user, 'EXPENSE', 'CREATE');
+  // Free sees expenses but can't add or change them.
+  const moneyRecords = hasFeature(usePlan(), 'moneyRecords');
+  const allowed = existing ? can(user, 'EXPENSE', 'UPDATE') : can(user, 'EXPENSE', 'CREATE');
+  const canSave = allowed && moneyRecords;
   const errors = {
     category: category ? undefined : t('money.pickCategory'),
     amount: amount && amount > 0 ? undefined : t('form.moreThanZero'),
@@ -104,7 +110,13 @@ function ExpenseForm({ existing }: { existing: Expense | null }) {
       <TextField label={t('form.notesOptional')} value={notes} onChangeText={setNotes} multiline />
 
       {!farmId && <Banner tone="warning" message={t('form.noFarm')} />}
-      {!canSave && <Banner tone="warning" message={t('form.noPermission')} />}
+      {!allowed && <Banner tone="warning" message={t('form.noPermission')} />}
+      {allowed && !moneyRecords && (
+        <>
+          <Banner tone="info" message={t('plans.moneyViewOnly')} />
+          <LockedFeature feature="moneyRecords" />
+        </>
+      )}
       {save.isError && <Banner message={errorMessage(save.error, t)} />}
       <Button
         label={existing ? t('form.saveChanges') : t('form.save')}

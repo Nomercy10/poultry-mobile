@@ -52,6 +52,7 @@ export function PlanCard({ plan, current }: { plan: Plan; current: boolean }) {
         <Text variant="caption">{t('plans.f_farms', { value: limitText(limits.farms, t) })}</Text>
         <Text variant="caption">{t('plans.f_batches', { value: limitText(limits.activeBatches, t) })}</Text>
         <Text variant="caption">{t('plans.f_people', { value: limitText(limits.people, t) })}</Text>
+        <Text variant="caption">{t('plans.f_customers', { value: limitText(limits.customers, t) })}</Text>
         <Text variant="caption">{t('plans.f_history', { value: history })}</Text>
         {plan.features.map((feature) => (
           <View key={feature} style={styles.feature}>
