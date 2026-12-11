@@ -1,4 +1,4 @@
-import { deriveApiUrl, requireHttps } from './config';
+import { deriveApiUrl, LIVE_API_URL, requireHttps } from './config';
 
 describe('deriveApiUrl', () => {
   it('uses EXPO_PUBLIC_API_URL when set, without a trailing slash', () => {
@@ -33,6 +33,19 @@ describe('web opened from the LAN', () => {
     expect(deriveApiUrl({ platform: 'web', webHost: '192.168.1.36' })).toBe('http://192.168.1.36:4000/api/v1');
     expect(deriveApiUrl({ platform: 'web', webHost: 'localhost' })).toBe('http://localhost:4000/api/v1');
     expect(deriveApiUrl({ platform: 'web', webHost: 'evil.example.com' })).toBe('http://localhost:4000/api/v1');
+  });
+});
+
+describe('release builds', () => {
+  it('use the live server over https, never a laptop', () => {
+    expect(LIVE_API_URL).toMatch(/^https:\/\/.+\/api\/v1$/);
+    expect(deriveApiUrl({ platform: 'android', dev: false })).toBe(LIVE_API_URL);
+    expect(deriveApiUrl({ platform: 'ios', hostUri: '192.168.1.20:8081', envUrl: ' ', dev: false })).toBe(LIVE_API_URL);
+  });
+
+  it('can be pointed elsewhere, but only over https', () => {
+    expect(deriveApiUrl({ platform: 'ios', envUrl: 'https://staging.example.com/api/v1', dev: false })).toBe('https://staging.example.com/api/v1');
+    expect(() => deriveApiUrl({ platform: 'ios', envUrl: 'http://staging.example.com/api/v1', dev: false })).toThrow(/insecure/);
   });
 });
 

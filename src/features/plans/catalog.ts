@@ -1,8 +1,8 @@
 // Plans and what each one unlocks: final prices and limits (CEO, 2026-12-08).
 // The server (web repo backend/src/modules/plans/catalog.ts) is the authority for
-// limits and features; keep the two in step. Prices are shown with 18% GST included:
-// Pro ₹1,199 + GST a month or ₹14,999 + GST a year, Business ₹2,499 + GST a month
-// or ₹24,999 + GST a year. Same figures as the website's frontend/src/config/plans.ts.
+// limits; keep the two in step. It also names features that are not built yet (bills with
+// the farm's name, GST invoices, staff salary): those join the lists here once they work,
+// because the app shows these lists. No prices: the app sells nothing until store payments exist.
 
 export type PlanId = 'free' | 'pro' | 'business' | 'integrator';
 
@@ -12,11 +12,8 @@ export type FeatureKey =
   | 'batchPerformance' // FCR, laying %, liveability against breed standard
   | 'batchProfit'
   | 'exports' // PDF and Excel
-  | 'paymentReminders' // automatic WhatsApp reminders
-  | 'brandedBills'
-  | 'gstInvoices'
+  | 'paymentReminders' // a WhatsApp message written for you; you press send
   | 'multiFarmDashboard'
-  | 'payroll'
   | 'webDashboard'
   | 'feedStockAlerts'
   | 'cashForecast' // cash for the next 30, 60, 90 days
@@ -42,9 +39,6 @@ export type PlanLimits = {
 
 export type Plan = {
   id: PlanId;
-  /** null = priced by quote. */
-  priceMonthly: number | null;
-  priceYearly: number | null;
   limits: PlanLimits;
   features: readonly FeatureKey[];
 };
@@ -55,7 +49,6 @@ const PRO_FEATURES: FeatureKey[] = [
   'batchProfit',
   'exports',
   'paymentReminders',
-  'brandedBills',
   'webDashboard',
   'feedStockAlerts',
   'cashForecast',
@@ -68,41 +61,29 @@ const PRO_FEATURES: FeatureKey[] = [
   'moneyRecords',
 ];
 
-const GST = 0.18;
-/** The price a farmer pays: GST added, rounded to whole rupees. */
-export const withGst = (beforeGst: number) => Math.round(beforeGst * (1 + GST));
-
-const BUSINESS_FEATURES: FeatureKey[] = [...PRO_FEATURES, 'gstInvoices', 'multiFarmDashboard', 'payroll'];
+const BUSINESS_FEATURES: FeatureKey[] = [...PRO_FEATURES, 'multiFarmDashboard'];
 
 export const PLANS: Record<PlanId, Plan> = {
   free: {
     id: 'free',
-    priceMonthly: 0,
-    priceYearly: 0,
     // Owner only, 3 customers, no reports; expenses and purchase costs view-only.
     limits: { farms: 1, activeBatches: 2, people: 1, customers: 3, historyMonths: 1, reportDays: 0 },
     features: [],
   },
   pro: {
     id: 'pro',
-    priceMonthly: withGst(1199),
-    priceYearly: withGst(14999),
     // Owner + 3 staff.
     limits: { farms: 1, activeBatches: Infinity, people: 4, customers: Infinity, historyMonths: Infinity, reportDays: Infinity },
     features: PRO_FEATURES,
   },
   business: {
     id: 'business',
-    priceMonthly: withGst(2499),
-    priceYearly: withGst(24999),
     // Unlimited farms, owner + 15.
     limits: { farms: Infinity, activeBatches: Infinity, people: 16, customers: Infinity, historyMonths: Infinity, reportDays: Infinity },
     features: BUSINESS_FEATURES,
   },
   integrator: {
     id: 'integrator',
-    priceMonthly: null,
-    priceYearly: null,
     limits: {
       farms: Infinity,
       activeBatches: Infinity,
@@ -115,16 +96,8 @@ export const PLANS: Record<PlanId, Plan> = {
   },
 };
 
-/** Order shown on the plans screen. */
-export const PLAN_ORDER: PlanId[] = ['free', 'pro', 'business', 'integrator'];
-
 export function hasFeature(plan: Plan, feature: FeatureKey): boolean {
   return plan.features.includes(feature);
-}
-
-/** The cheapest plan that includes a feature, for "Available on Pro" labels. */
-export function cheapestPlanWith(feature: FeatureKey): PlanId {
-  return PLAN_ORDER.find((id) => hasFeature(PLANS[id], feature)) ?? 'business';
 }
 
 export function canAddBatch(plan: Plan, activeBatchCount: number): boolean {

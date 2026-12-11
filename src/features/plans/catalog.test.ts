@@ -1,5 +1,9 @@
-import { allowedFarms, canAddBatch, cheapestPlanWith, hasFeature, historyStart, PLANS } from './catalog';
+import { allowedFarms, canAddBatch, hasFeature, historyStart, PLANS } from './catalog';
 import { resolvePlan, resolvePlanId } from './resolve';
+
+import en from '@/i18n/en.json';
+import hi from '@/i18n/hi.json';
+import mr from '@/i18n/mr.json';
 
 describe('plan catalog', () => {
   it('never paywalls daily recording: Free has a farm and two active batches', () => {
@@ -9,19 +13,11 @@ describe('plan catalog', () => {
     expect(canAddBatch(PLANS.pro, 40)).toBe(true);
   });
 
-  it('matches the final prices, with 18% GST included', () => {
-    // Pro ₹1,199 / ₹14,999 and Business ₹2,499 / ₹24,999 before GST (CEO, 2026-12-08).
-    expect([PLANS.pro.priceMonthly, PLANS.pro.priceYearly]).toEqual([1415, 17699]);
-    expect([PLANS.business.priceMonthly, PLANS.business.priceYearly]).toEqual([2949, 29499]);
-    expect(PLANS.integrator.priceMonthly).toBeNull();
-  });
-
   it('puts money features on paid plans only', () => {
     expect(hasFeature(PLANS.free, 'exports')).toBe(false);
     expect(hasFeature(PLANS.pro, 'exports')).toBe(true);
-    expect(hasFeature(PLANS.pro, 'payroll')).toBe(false);
-    expect(cheapestPlanWith('batchPerformance')).toBe('pro');
-    expect(cheapestPlanWith('gstInvoices')).toBe('business');
+    expect(hasFeature(PLANS.pro, 'multiFarmDashboard')).toBe(false);
+    expect(hasFeature(PLANS.business, 'multiFarmDashboard')).toBe(true);
   });
 
   it('splits farms into allowed and locked', () => {
@@ -58,5 +54,15 @@ describe('resolvePlan', () => {
 
   it('keeps the catalog plan as is when the server sends no limits', () => {
     expect(resolvePlan({ plan: 'pro' })).toBe(PLANS.pro);
+  });
+});
+
+describe('store rules: the app sells nothing yet', () => {
+  it.each([
+    ['en', en, /upgrad|₹|coming soon|website/i],
+    ['hi', hi, /अपग्रेड|₹|वेबसाइट/],
+    ['mr', mr, /अपग्रेड|₹|वेबसाइट/],
+  ])('has no upgrade, price or website wording about plans (%s)', (_lang, texts, banned) => {
+    expect(JSON.stringify([texts.plans, texts.team, texts.farmsAdmin, texts.reports, texts.signup])).not.toMatch(banned);
   });
 });

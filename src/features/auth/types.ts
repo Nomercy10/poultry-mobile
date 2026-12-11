@@ -31,6 +31,8 @@ export type Me = {
   status: string;
   permissions: string[];
   employee: { assignedModules: string } | null;
+  /** When this account will be deleted, if its owner asked for that. */
+  deletionScheduledAt?: string | null;
   /** Plan the server says applies now, after trial and grace rules (backend planSummary). */
   plan?: string | null;
   /** The farm business this session acts for (backend sessionUser). */

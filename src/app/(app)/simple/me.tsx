@@ -50,6 +50,12 @@ export default function SimpleMe() {
           }}
           testID="open-detailed"
         />
+        <ListRow
+          icon="account-remove-outline"
+          title={t('account.title')}
+          onPress={() => router.push('/delete-account')}
+          testID="delete-account"
+        />
       </Section>
 
       <Card>

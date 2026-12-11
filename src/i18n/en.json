@@ -135,7 +135,7 @@
     "notesOptional": "Notes (optional)",
     "required": "Required.",
     "moreThanZero": "Enter a number above 0.",
-    "noFarm": "No farm found. Ask the owner to add a farm on the website.",
+    "noFarm": "No farm found. Ask the owner to add a farm.",
     "noPermission": "Your account can't save this. Ask the owner for access."
   },
   "eggs": {
@@ -402,19 +402,11 @@
     "pro": "Pro",
     "business": "Business",
     "integrator": "Integrator",
-    "perMonth": "{{price}} / month",
-    "perYear": "or {{price}} / year",
-    "byQuote": "Price on request",
-    "forever": "Free forever",
-    "comingSoon": "Upgrades open soon. Prices include GST.",
-    "availableOn": "Available on {{plan}}",
-    "seePlans": "See plans",
-    "limitBatches": "Your plan allows {{count}} active batches. Close a batch or upgrade to add more.",
-    "limitFarms_one": "Your plan includes {{count}} farm.",
-    "limitFarms_other": "Your plan includes {{count}} farms.",
-    "historyNote_one": "Showing the last month. Older records come back when you upgrade.",
-    "historyNote_other": "Showing the last {{count}} months. Older records come back when you upgrade.",
-    "lockedFarm": "Upgrade to Business to use this farm",
+    "seePlans": "See your plan",
+    "limitBatches": "Your plan allows {{count}} active batches. Close a batch to add another.",
+    "historyNote_one": "Showing the last month. Older records are kept.",
+    "historyNote_other": "Showing the last {{count}} months. Older records are kept.",
+    "lockedFarm": "This farm is not in your plan",
     "everyPlan": "Every plan: unlimited daily records, all languages and Simple mode.",
     "f_farms": "Farms: {{value}}",
     "f_batches": "Active batches: {{value}}",
@@ -428,11 +420,8 @@
     "feature_batchPerformance": "Batch performance (FCR, laying %)",
     "feature_batchProfit": "Batch profit and loss",
     "feature_exports": "PDF and Excel exports",
-    "feature_paymentReminders": "Automatic WhatsApp payment reminders",
-    "feature_brandedBills": "Bills with your farm's name",
-    "feature_gstInvoices": "GST invoices",
+    "feature_paymentReminders": "WhatsApp payment reminders",
     "feature_multiFarmDashboard": "Multi-farm dashboard",
-    "feature_payroll": "Staff attendance and salary",
     "feature_webDashboard": "Web dashboard",
     "feature_feedStockAlerts": "Feed stock alerts",
     "feature_cashForecast": "Cash forecast for 30, 60 and 90 days",
@@ -445,9 +434,12 @@
     "feature_reports": "Reports",
     "feature_moneyRecords": "Add expenses, purchase costs and supplier payments",
     "moneyViewOnly": "On the Free plan you can see expenses and purchases but not add them.",
-    "customersFull_one": "The Free plan keeps {{count}} customer. Upgrade to add more.",
-    "customersFull_other": "The Free plan keeps {{count}} customers. Upgrade to add more.",
-    "costOnPro": "Purchase cost is on Pro. You can still record the feed and use it every day."
+    "customersFull_one": "The Free plan keeps {{count}} customer.",
+    "customersFull_other": "The Free plan keeps {{count}} customers.",
+    "costOnPro": "Purchase cost is not in your plan. You can still record the feed and use it every day.",
+    "notInPlan": "Not in your plan",
+    "trialUntil": "Your Pro trial runs until {{date}}. After that your farm moves to the Free plan.",
+    "afterTrial": "After the trial"
   },
   "money": {
     "title": "Money",
@@ -466,7 +458,6 @@
     "noSalesHint": "Record each sale to see your income and who owes you.",
     "noExpenses": "No expenses this month",
     "noExpensesHint": "Record feed, labour, medicine and other costs to see your real profit.",
-    "moreOnWeb": "Showing the latest 100. See all on the website.",
     "whereItWent": "Where the money went",
     "allExpenses": "All expenses",
     "totalDue": "Total due to you",
@@ -574,7 +565,8 @@
       "CARD": "Card"
     },
     "dueSince_one": "Since {{date}} · {{count}} sale",
-    "dueSince_other": "Since {{date}} · {{count}} sales"
+    "dueSince_other": "Since {{date}} · {{count}} sales",
+    "latestOnly": "Showing the latest 100."
   },
   "insights": {
     "planAhead": "Plan ahead",
@@ -632,7 +624,7 @@
       "linkHint": "Yearly totals and a file for your CA",
       "year": "Financial year",
       "yearRange": "1 April {{from}} to 31 March {{to}}",
-      "incomplete": "This year has too many records to load on the phone. The totals may be short; use the web reports for the full year.",
+      "incomplete": "This year has too many records to add up on the phone. The totals may be short. Use Reports for the full year.",
       "income": "Income",
       "salesTotal_one": "Total sales ({{count}} sale)",
       "salesTotal_other": "Total sales ({{count}} sales)",
@@ -851,9 +843,9 @@
     "usage_other": "{{count}} of {{limit}} people on your plan",
     "add": "Add a person",
     "addButton": "Add person",
-    "limitReached_one": "Your {{plan}} plan allows {{count}} person. Switch someone off, or upgrade for more.",
-    "limitReached_other": "Your {{plan}} plan allows {{count}} people. Switch someone off, or upgrade for more.",
-    "seePlans": "See plans",
+    "limitReached_one": "Your {{plan}} plan allows {{count}} person. Switch someone off to add another.",
+    "limitReached_other": "Your {{plan}} plan allows {{count}} people. Switch someone off to add another.",
+    "seePlans": "See your plan",
     "rolesHint": "Choose what each role can see and do",
     "empty": "No one here yet.",
     "active": "Can sign in",
@@ -884,7 +876,7 @@
       "SUSPENDED": "Suspended"
     },
     "statusHint": "They can't sign in. Their past entries stay.",
-    "reactivateLimit": "Your plan is full. Switch someone else off first, or upgrade.",
+    "reactivateLimit": "Your plan is full. Switch someone else off first.",
     "removeConfirm": "Remove {{name}} from the team? This deletes their login.",
     "remove": "Remove from team",
     "removeHint": "Switching someone off is usually better than removing them."
@@ -942,8 +934,8 @@
     "usage_one": "{{count}} of {{limit}} open farm on your plan",
     "usage_other": "{{count}} of {{limit}} open farms on your plan",
     "add": "Add a farm",
-    "limitReached_one": "Your {{plan}} plan allows {{count}} open farm. Close one, or upgrade for more.",
-    "limitReached_other": "Your {{plan}} plan allows {{count}} open farms. Close one, or upgrade for more.",
+    "limitReached_one": "Your {{plan}} plan allows {{count}} open farm. Close one to open another.",
+    "limitReached_other": "Your {{plan}} plan allows {{count}} open farms. Close one to open another.",
     "empty": "No farms yet.",
     "closed": "Closed",
     "open": "Open",
@@ -1026,7 +1018,7 @@
     "farmPlaceholder": "e.g. Main farm",
     "locationOptional": "Village or town (optional)",
     "locationPlaceholder": "e.g. Baramati",
-    "trial": "You get 15 days of Pro free. No payment needed now.",
+    "trial": "You get 15 days of Pro free.",
     "create": "Create account",
     "newHere": "New here?",
     "createLink": "Create a farm account"
@@ -1065,5 +1057,29 @@
     "pending": "Invites waiting",
     "cancelConfirm": "Cancel the invite for {{who}}?",
     "cancel": "Cancel invite"
+  },
+  "account": {
+    "title": "Delete account",
+    "ownerIntro": "You are the only owner of {{farms}}. Your account, the farm business and all its records will be deleted after {{days}} days. Until then everything works, and you can cancel.",
+    "ownerList": "Deleted: eggs, flocks, feed, sales, expenses, customers and suppliers, and the logins of staff who work only there.",
+    "staffIntro": "Your account will be deleted straight away. This can't be undone.",
+    "farmKeeps": "{{farms}}: the farm keeps its records, without your name on them.",
+    "password": "Your password",
+    "wrongPassword": "The password is wrong.",
+    "deleteLater": "Delete after {{days}} days",
+    "deleteNow": "Delete my account now",
+    "deleted": "Your account is deleted.",
+    "pending": "Your account and farm records will be deleted on {{date}}.",
+    "pendingHint": "Everything keeps working until then.",
+    "cancel": "Cancel deletion",
+    "cancelled": "Deletion cancelled. Your account stays."
+  },
+  "offline": {
+    "title": "No connection",
+    "body": "You are still logged in. We'll keep trying and open your farm when the signal is back."
+  },
+  "crash": {
+    "title": "This screen stopped working",
+    "body": "Your saved records are safe. Try again. If it keeps happening, close the app and open it again."
   }
 }

@@ -231,10 +231,13 @@ export function overCreditLimit(limit: number | null | undefined, owedNow: numbe
   return round2(Math.max(0, owedNow + adding - limit));
 }
 
-export function totalByBucket(groups: CustomerDues[]): Record<AgeBucket, number> {
+export function totalByBucket(groups: CustomerDues[], today: Date = new Date()): Record<AgeBucket, number> {
   const out: Record<AgeBucket, number> = { current: 0, late: 0, veryLate: 0 };
   for (const g of groups) {
-    for (const s of g.sales) out[ageBucket(s.date)] = round2(out[ageBucket(s.date)] + amountDue(s));
+    for (const s of g.sales) {
+      const bucket = ageBucket(s.date, today);
+      out[bucket] = round2(out[bucket] + amountDue(s));
+    }
   }
   return out;
 }

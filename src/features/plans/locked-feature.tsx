@@ -7,19 +7,18 @@ import { Text } from '@/components/ui/text';
 import { radius, space, touch } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
-import { cheapestPlanWith, type FeatureKey } from './catalog';
+import type { FeatureKey } from './catalog';
 
-/** A tappable "Available on Pro" placeholder where a paid feature would be. */
+/** Where a feature outside the plan would be. Opens "Your plan"; never offers to sell one. */
 export function LockedFeature({ feature }: { feature: FeatureKey }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const planName = t(`plans.${cheapestPlanWith(feature)}`);
 
   return (
     <Pressable
       onPress={() => router.push('/plans')}
       accessibilityRole="button"
-      accessibilityLabel={`${t(`plans.feature_${feature}`)}. ${t('plans.availableOn', { plan: planName })}`}
+      accessibilityLabel={`${t(`plans.feature_${feature}`)}. ${t('plans.notInPlan')}`}
       style={({ pressed }) => [
         styles.box,
         { borderColor: colors.border, backgroundColor: pressed ? colors.background : colors.card },
@@ -30,7 +29,7 @@ export function LockedFeature({ feature }: { feature: FeatureKey }) {
       <View style={styles.text}>
         <Text variant="label">{t(`plans.feature_${feature}`)}</Text>
         <Text variant="caption" tone="muted">
-          {t('plans.availableOn', { plan: planName })}
+          {t('plans.notInPlan')}
         </Text>
       </View>
       <Icon name="chevron-right" color={colors.textMuted} />
