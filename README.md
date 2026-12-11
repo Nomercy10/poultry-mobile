@@ -39,6 +39,7 @@ npm start
 - **Phone:** install **Expo Go**, join the same Wi-Fi as the laptop, and scan the QR code. The app finds the backend at your laptop's IP automatically; the login screen shows which server it's using. If macOS asks whether Node may accept incoming connections, allow it, or the phone can't reach port 4000.
 - **Development build (Android):** install it from the link on the Expo build page, then run `npm run start:dev` instead of `npm start`. It works like Expo Go but is our own app, so it can use native libraries Expo Go lacks. Build a new one with `npx eas-cli@latest build -p android --profile development`.
 - **Other backends:** set `EXPO_PUBLIC_API_URL` in `.env`, e.g. `EXPO_PUBLIC_API_URL=https://<railway-url>/api/v1`.
+- **Release builds and over-the-air updates** use the live server (`LIVE_API_URL` in `src/lib/config.ts`) unless `EXPO_PUBLIC_API_URL` is set. They refuse any address that isn't https.
 
 ## Checks
 
@@ -60,7 +61,7 @@ CI runs all three on every pull request (`.github/workflows/ci.yml`).
 - Batches: list, detail, deaths, weight, medicine, vaccines, notes, status changes and the vaccination schedule.
 - Feed: purchases, daily use and low-stock warnings; inventory summary.
 - Quick add now opens each of these forms.
-- Plans: Free, Pro and Business limits and locked features, plus a read-only plans screen with no payment.
+- Plans: Free, Pro and Business limits and locked features, plus a read-only "Your plan" screen. The app shows no prices and sells nothing: the stores only allow that through their own payment systems, and a test keeps that wording out.
 
 **M1, part 2 (Simple mode and languages) is done:**
 - **Languages:** English, Hindi and Marathi.

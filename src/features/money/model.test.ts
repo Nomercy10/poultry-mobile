@@ -87,7 +87,7 @@ describe('dues', () => {
       [null, 5000, 'late'],
       ['c1', 3000, 'veryLate'],
     ]);
-    expect(totalByBucket(groups)).toEqual({ current: 1000, late: 5000, veryLate: 2000 });
+    expect(totalByBucket(groups, today)).toEqual({ current: 1000, late: 5000, veryLate: 2000 });
   });
 
   it('buckets by age', () => {

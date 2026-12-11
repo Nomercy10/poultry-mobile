@@ -112,7 +112,7 @@ function PersonForm({ kind, existing }: { kind: PartyKind; existing: Party | nul
       {allowed && customersFull && (
         <>
           <Banner tone="info" message={t('plans.customersFull', { count: plan.limits.customers })} />
-          <Button label={t('plans.title')} icon="arrow-up-circle-outline" variant="ghost" onPress={() => router.push('/plans')} />
+          <Button label={t('plans.seePlans')} icon="star-circle-outline" variant="ghost" onPress={() => router.push('/plans')} />
         </>
       )}
       {save.isError && <Banner message={errorMessage(save.error, t)} />}

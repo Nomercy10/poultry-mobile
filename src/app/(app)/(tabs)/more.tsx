@@ -140,6 +140,12 @@ export default function MoreScreen() {
           testID="change-password"
         />
         <ListRow
+          title={t('account.title')}
+          icon="account-remove-outline"
+          onPress={() => router.push('/delete-account')}
+          testID="delete-account"
+        />
+        <ListRow
           title={signingOut ? `${t('auth.logout')}…` : t('auth.logout')}
           icon="logout"
           destructive

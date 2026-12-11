@@ -194,7 +194,7 @@ function SalesPanel({ range }: { range: Range }) {
           ))}
         </Section>
       )}
-      {sales.data?.more && <Text variant="caption" tone="muted" style={styles.center}>{t('money.moreOnWeb')}</Text>}
+      {sales.data?.more && <Text variant="caption" tone="muted" style={styles.center}>{t('money.latestOnly')}</Text>}
     </>
   );
 }
@@ -254,7 +254,7 @@ function ExpensesPanel({ range }: { range: Range }) {
           ))}
         </Section>
       )}
-      {expenses.data?.more && <Text variant="caption" tone="muted" style={styles.center}>{t('money.moreOnWeb')}</Text>}
+      {expenses.data?.more && <Text variant="caption" tone="muted" style={styles.center}>{t('money.latestOnly')}</Text>}
     </>
   );
 }

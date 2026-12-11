@@ -4,6 +4,9 @@ import { Platform } from 'react-native';
 const API_PORT = 4000;
 const API_PATH = '/api/v1';
 
+/** The live server. Release builds and over-the-air updates use it unless EXPO_PUBLIC_API_URL says otherwise. */
+export const LIVE_API_URL = 'https://backend-production-b67c.up.railway.app/api/v1';
+
 type ApiUrlInputs = {
   /** EXPO_PUBLIC_API_URL, if set. Always wins. */
   envUrl?: string;
@@ -26,10 +29,11 @@ const LAN_HOST =
  *
  * In Expo Go on a phone, the dev server's host is your laptop's LAN IP, so the
  * backend on the same laptop is at that IP on port 4000. On web and simulators
- * it's localhost. Set EXPO_PUBLIC_API_URL to point anywhere else (for example
- * the deployed API, or when using `expo start --tunnel`).
+ * it's localhost. Release builds use the live server. Set EXPO_PUBLIC_API_URL to
+ * point anywhere else (for example when using `expo start --tunnel`).
  */
 export function deriveApiUrl({ envUrl, hostUri, platform, webHost, dev = true }: ApiUrlInputs): string {
+  if (!dev && !envUrl?.trim()) return LIVE_API_URL;
   return requireHttps(pickApiUrl({ envUrl, hostUri, platform, webHost }), dev);
 }
 

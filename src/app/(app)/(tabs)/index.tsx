@@ -8,6 +8,7 @@ import { KpiCard } from '@/components/ui/kpi-card';
 import { Screen } from '@/components/ui/screen';
 import { ScreenHeader } from '@/components/ui/screen-header';
 import { Text } from '@/components/ui/text';
+import { DeletionBanner } from '@/features/account/deletion-banner';
 import { can } from '@/features/auth/permissions';
 import { useDashboardSummary } from '@/features/dashboard/api';
 import { FarmSwitcher } from '@/features/farms/farm-switcher';
@@ -43,6 +44,7 @@ export default function HomeScreen() {
         <FarmSwitcher />
       </View>
 
+      <DeletionBanner />
       <TodayChecklist />
 
       {!showDashboard && (

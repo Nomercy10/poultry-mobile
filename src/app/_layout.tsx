@@ -6,6 +6,9 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { OfflineScreen } from '@/features/auth/offline-screen';
+import { CrashScreen } from '@/features/crash/crash-screen';
+import { reportUncaughtErrors } from '@/features/crash/report';
 import { queryClient } from '@/lib/query-client';
 import { useAuth } from '@/store/auth';
 import { usePreferences } from '@/store/preferences';
@@ -13,6 +16,10 @@ import { navigationTheme } from '@/theme/navigation-theme';
 import { useTheme } from '@/theme/use-theme';
 
 void SplashScreen.preventAutoHideAsync();
+reportUncaughtErrors();
+
+/** Any screen that throws lands here instead of closing the app. */
+export { CrashScreen as ErrorBoundary };
 
 export default function RootLayout() {
   const { scheme } = useTheme();
@@ -33,6 +40,8 @@ export default function RootLayout() {
 
   // Keep the splash screen up until we know the language and whether there's a saved session.
   if (!ready) return null;
+
+  if (status === 'offline') return <OfflineScreen />;
 
   const signedIn = status === 'signedIn';
 

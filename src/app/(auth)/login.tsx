@@ -31,8 +31,6 @@ export default function LoginScreen() {
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const signIn = useAuth((s) => s.signIn);
-  const bootError = useAuth((s) => s.bootError);
-  const bootstrap = useAuth((s) => s.bootstrap);
   const [method, setMethod] = useState<LoginMethod>(methods[0]);
   const [demoBusy, setDemoBusy] = useState<string | null>(null);
   const [demoError, setDemoError] = useState<string | null>(null);
@@ -66,10 +64,6 @@ export default function LoginScreen() {
           </Text>
           <Text tone="muted">{t('auth.subtitle')}</Text>
         </View>
-
-        {bootError && (
-          <Banner tone="warning" message={bootError} actionLabel={t('common.retry')} onAction={() => void bootstrap()} />
-        )}
 
         {methods.length > 1 && (
           <SegmentedControl

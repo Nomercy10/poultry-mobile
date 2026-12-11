@@ -7,6 +7,7 @@ import { BigTile } from '@/components/simple/big-tile';
 import { Banner } from '@/components/ui/banner';
 import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
+import { DeletionBanner } from '@/features/account/deletion-banner';
 import { can } from '@/features/auth/permissions';
 import { isActive, useBatches, useUpcomingVaccinations } from '@/features/chickens/api';
 import { collected, useEggEntryForDay } from '@/features/eggs/api';
@@ -41,6 +42,8 @@ export default function SimpleHome() {
         </Text>
         <LanguageButton />
       </View>
+
+      <DeletionBanner />
 
       {failed && (
         <Banner

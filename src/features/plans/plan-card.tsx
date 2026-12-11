@@ -6,7 +6,6 @@ import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
-import { formatCurrency } from '@/lib/format';
 import { space } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
@@ -21,13 +20,6 @@ export function PlanCard({ plan, current }: { plan: Plan; current: boolean }) {
   const { colors } = useTheme();
   const { limits } = plan;
 
-  const price =
-    plan.priceMonthly === null
-      ? t('plans.byQuote')
-      : plan.priceMonthly === 0
-        ? t('plans.forever')
-        : t('plans.perMonth', { price: formatCurrency(plan.priceMonthly) });
-
   const history = Number.isFinite(limits.historyMonths)
     ? t('plans.months', { count: limits.historyMonths })
     : t('plans.all');
@@ -37,16 +29,6 @@ export function PlanCard({ plan, current }: { plan: Plan; current: boolean }) {
       <View style={styles.header}>
         <Text variant="heading">{t(`plans.${plan.id}`)}</Text>
         {current && <Badge label={t('plans.current')} tone="primary" />}
-      </View>
-      <View>
-        <Text variant="label" numeric>
-          {price}
-        </Text>
-        {!!plan.priceYearly && (
-          <Text variant="caption" tone="muted" numeric>
-            {t('plans.perYear', { price: formatCurrency(plan.priceYearly) })}
-          </Text>
-        )}
       </View>
       <View style={styles.list}>
         <Text variant="caption">{t('plans.f_farms', { value: limitText(limits.farms, t) })}</Text>
